@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block title %}إعدادات النظام{% endblock %}
+{% block page_title %}إعدادات النظام{% endblock %}
+
+{% block content %}
+
+<div class="max-w-5xl mx-auto space-y-8">
+    
+    <!-- General Settings -->
+    <div class="card-section">
+        <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined">tune</span>
+            </div>
+            <h3 class="text-xl font-headline font-bold">إعدادات عامة</h3>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" class="space-y-8">
+            {% csrf_token %}
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Logo Upload -->
+                <div class="col-span-1 flex flex-col items-center justify-center p-6 border-2 border-dashed border-outline-variant/30 rounded-2xl bg-surface-container-low/50 hover:bg-surface-container-low transition-all relative group">
+                    {{ form.logo }}
+                    <div class="w-24 h-24 rounded-full bg-surface-container-highest mb-4 overflow-hidden shadow-inner flex items-center justify-center">
+                        {% if academy.logo %}
+                            <img src="{{ academy.logo.url }}" class="w-full h-full object-cover">
+                        {% else %}
+                            <span class="material-symbols-outlined text-4xl text-on-surface-variant/20">photo_camera</span>
+                        {% endif %}
+                    </div>
+                    <p class="font-headline font-semibold text-primary">تغيير الشعار</p>
+                    {% if form.logo.errors %}
+                        <p class="text-error text-xs mt-1">{{ form.logo.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <!-- Form Fields -->
+                <div class="col-span-1 lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="form-group mb-0">
+                        <label class="form-label" for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+                        {{ form.name }}
+                    </div>
+                    <div class="form-group mb-0">
+                        <label class="form-label" for="{{ form.phone.id_for_label }}">{{ form.phone.label }}</label>
+                        {{ form.phone }}
+                    </div>
+                    <div class="form-group mb-0">
+                        <label class="form-label" for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+                        {{ form.email }}
+                    </div>
+                    <div class="form-group mb-0">
+                        <label class="form-label" for="{{ form.monthly_fee.id_for_label }}">{{ form.monthly_fee.label }}</label>
+                        {{ form.monthly_fee }}
+                    </div>
+                    <div class="form-group mb-0">
+                        <label class="form-label" for="{{ form.currency_symbol.id_for_label }}">{{ form.currency_symbol.label }}</label>
+                        {{ form.currency_symbol }}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="{{ form.address.id_for_label }}">{{ form.address.label }}</label>
+                {{ form.address }}
+            </div>
+
+            <div class="flex justify-end">
+                <button type="submit" class="btn-primary px-12">حفظ التغييرات</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Backup Section -->
+    <div class="card-section">
+        <div class="flex items-center justify-between mb-8">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-secondary-container/20 flex items-center justify-center text-secondary">
+                    <span class="material-symbols-outlined">database</span>
+                </div>
+                <h3 class="text-xl font-headline font-bold">إدارة قاعدة البيانات (النسخ الاحتياطي)</h3>
+            </div>
+            <a href="{% url 'settings_app:backup' %}" class="btn-primary bg-secondary hover:bg-secondary-dim shadow-none">
+                <span class="material-symbols-outlined">backup</span>
+                <span>نسخ احتياطي الآن</span>
+            </a>
+        </div>
+
+        <div class="bg-surface-container-low rounded-2xl p-6 border border-outline-variant/10">
+            <h4 class="font-bold text-sm mb-4">النسخ الاحتياطية المتاحة:</h4>
+            <div class="space-y-2">
+                {% for backup in backups %}
+                <div class="flex items-center justify-between p-3 bg-surface-container-lowest rounded-xl border border-outline-variant/5">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-on-surface-variant">file_present</span>
+                        <span class="text-sm font-medium" dir="ltr">{{ backup }}</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="{% url 'settings_app:download_backup' backup %}" class="p-2 text-primary hover:bg-primary-container/10 rounded-lg">
+                            <span class="material-symbols-outlined text-[18px]">download</span>
+                        </a>
+                        <button class="p-2 text-error hover:bg-error/5 rounded-lg"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-center text-on-surface-variant text-sm py-4">لا توجد نسخ احتياطية حالياً</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

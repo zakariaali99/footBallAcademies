@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Elite Performance - Matches Empty State</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#f7f0ff",
+                        "surface": "#f5f6f9",
+                        "on-secondary-fixed-variant": "#591bdc",
+                        "on-tertiary-container": "#640332",
+                        "error-dim": "#a70138",
+                        "surface-container-highest": "#dadde1",
+                        "secondary-fixed": "#d8caff",
+                        "on-tertiary": "#ffeff1",
+                        "on-secondary-fixed": "#3b00a0",
+                        "primary-fixed-dim": "#a07dff",
+                        "primary-container": "#ac8eff",
+                        "surface-tint": "#6a1cf6",
+                        "surface-container": "#e6e8ec",
+                        "tertiary-container": "#ff8db2",
+                        "on-error-container": "#510017",
+                        "secondary-dim": "#5819db",
+                        "on-surface": "#2c2f31",
+                        "tertiary-fixed": "#ff8db2",
+                        "on-tertiary-fixed": "#380019",
+                        "primary-dim": "#5d00e3",
+                        "error-container": "#f74b6d",
+                        "on-surface-variant": "#595c5e",
+                        "surface-bright": "#f5f6f9",
+                        "surface-container-low": "#eff1f4",
+                        "primary": "#6a1cf6",
+                        "outline": "#75777a",
+                        "tertiary-dim": "#8d2951",
+                        "on-error": "#ffefef",
+                        "primary-fixed": "#ac8eff",
+                        "on-background": "#2c2f31",
+                        "error": "#b41340",
+                        "background": "#f5f6f9",
+                        "surface-variant": "#dadde1",
+                        "on-primary-container": "#2a0070",
+                        "on-primary-fixed-variant": "#350088",
+                        "tertiary": "#9d365d",
+                        "inverse-on-surface": "#9b9da0",
+                        "secondary": "#652fe7",
+                        "on-secondary-container": "#5000d2",
+                        "secondary-fixed-dim": "#cabaff",
+                        "on-primary-fixed": "#000000",
+                        "on-tertiary-fixed-variant": "#70103b",
+                        "inverse-primary": "#9d79ff",
+                        "inverse-surface": "#0c0f11",
+                        "tertiary-fixed-dim": "#f57ca5",
+                        "secondary-container": "#d8caff",
+                        "outline-variant": "#abadb0",
+                        "surface-container-high": "#e0e3e6",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#d1d5d9",
+                        "on-secondary": "#f7f0ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": [
+                            "Plus Jakarta Sans"
+                        ],
+                        "body": [
+                            "Inter"
+                        ],
+                        "label": [
+                            "Inter"
+                        ]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col md:flex-row">
+<!-- SideNavBar (Hidden on Mobile, Visible on Desktop) -->
+<aside class="hidden md:flex flex-col bg-white/70 dark:bg-zinc-900/70 backdrop-blur-xl fixed right-0 top-0 h-screen w-72 z-40 shadow-[32px_0_48px_-4px_rgba(106,28,246,0.08)] py-8 border-l border-outline-variant/15">
+<div class="px-6 mb-8 flex items-center justify-between">
+<div>
+<h1 class="text-2xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-violet-600 to-indigo-800 font-headline">Elite Performance</h1>
+<p class="text-xs text-on-surface-variant font-label mt-1">Kinetic Academy Admin</p>
+</div>
+<img alt="Academy Logo" class="w-10 h-10 rounded-full" data-alt="Abstract minimal logo with purple gradient for sports academy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM3NJBzKVtkjG2bV0Jh8E3EhdnndWyLJicZCGmcwOKmGMDlrZulHbA140LruT95ctchojZe3KjWfFfhy3BVVncPMQfyI3AuxJ3FOui4hT8IAhn0VG-c7E91aDa9j_vwJB9T8Fx3lUCeKVs2pl6Cj3bmzd9A4O4wUsMRkTGfcXGgLdqRI3qcRopjjj9C9b0Fpg6i0WoB_m0WaMrmXFQXSWoHgtEnmZiETA7l-dOOyKZ3X0BUTvBy8O3_0awCcfurr220IDXvqADS3Y"/>
+</div>
+<nav class="flex-1 overflow-y-auto font-['Plus_Jakarta_Sans'] font-medium tracking-tight text-sm space-y-1">
+<a class="flex items-center px-6 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-zinc-800/50 hover:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined ml-3 text-lg">dashboard</span>
+                Overview
+            </a>
+<a class="flex items-center px-6 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-zinc-800/50 hover:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined ml-3 text-lg">groups</span>
+                Players
+            </a>
+<a class="flex items-center px-6 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-zinc-800/50 hover:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined ml-3 text-lg">category</span>
+                Groups
+            </a>
+<a class="flex items-center px-6 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-zinc-800/50 hover:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined ml-3 text-lg">calendar_today</span>
+                Attendance
+            </a>
+<a class="flex items-center px-6 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-zinc-800/50 hover:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined ml-3 text-lg">fitness_center</span>
+                Training
+            </a>
+<a class="flex items-center px-6 py-3 bg-violet-600/10 text-violet-600 font-bold border-l-4 border-violet-600 hover:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined ml-3 text-lg" style="font-variation-settings: 'FILL' 1;">sports_soccer</span>
+                Matches
+            </a>
+<a class="flex items-center px-6 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-zinc-800/50 hover:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined ml-3 text-lg">payments</span>
+                Finance
+            </a>
+<a class="flex items-center px-6 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-zinc-800/50 hover:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined ml-3 text-lg">shopping_cart</span>
+                Shop
+            </a>
+<a class="flex items-center px-6 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-zinc-800/50 hover:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined ml-3 text-lg">bar_chart</span>
+                Reports
+            </a>
+<a class="flex items-center px-6 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-zinc-800/50 hover:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined ml-3 text-lg">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="px-6 mt-auto">
+<button class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-primary-dim text-on-primary font-semibold text-sm hover:scale-[0.98] active:scale-95 transition-transform flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined ml-2 text-sm">speed</span>
+                Quick Performance Check
+            </button>
+</div>
+</aside>
+<!-- TopNavBar (Hidden on Mobile, Visible on Desktop) -->
+<header class="hidden md:flex items-center justify-between px-8 w-[calc(100%-18rem)] h-20 fixed top-0 left-0 z-30 bg-slate-50/80 dark:bg-zinc-950/80 backdrop-blur-md shadow-none">
+<div class="flex items-center">
+<!-- Search bar placeholder -->
+<div class="relative bg-surface-container-lowest rounded-full px-4 py-2 flex items-center border border-outline-variant/15 w-64 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+<span class="material-symbols-outlined text-outline ml-2 text-xl">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full font-body outline-none" placeholder="بحث..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-4 space-x-reverse font-['Plus_Jakarta_Sans'] font-semibold">
+<button class="text-slate-400 dark:text-slate-500 hover:text-violet-500 dark:hover:text-violet-300 transition-colors p-2 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-xl">notifications</span>
+</button>
+<button class="text-slate-400 dark:text-slate-500 hover:text-violet-500 dark:hover:text-violet-300 transition-colors p-2 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-xl">mail</span>
+</button>
+<button class="text-slate-400 dark:text-slate-500 hover:text-violet-500 dark:hover:text-violet-300 transition-colors p-2 rounded-full hover:bg-surface-container-low mr-2">
+<span class="material-symbols-outlined text-xl">chat</span>
+</button>
+<img alt="Administrator Profile" class="w-10 h-10 rounded-full border border-outline-variant/20 mr-4" data-alt="Professional headshot of a sports administrator in soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDajJhahmCSwcH-hBh8iKWqWwtbEZZnf1CxMeaUZzDYjduVksOf1pQ6AKr1F0I5O0Zk6yPlQXp2CFUmTnk8xvn7RtEUZmCq3tgwQKK-8sNs2Z2pPMxvMU8h71Vmqy1NXrH81_xrlq5iItcdT87r1OP89k94AOpgoWucGP44Ys8XdvznchAYnttWYnmtSCq97skJDOypwVy-uLk9DX6XPyOxspR95x7yaU0VSD8vlhc-NEr9Wka8TSqc8WnKwElbcfn2K8RWJwdg3LQ"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:mr-72 md:mt-20 p-6 md:p-10 flex flex-col justify-center items-center relative min-h-screen md:min-h-[calc(100vh-5rem)]">
+<!-- Ambient Background Decoration -->
+<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-40">
+<div class="absolute top-1/4 right-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-1/4 left-1/4 w-64 h-64 bg-tertiary/10 rounded-full blur-[100px]"></div>
+</div>
+<!-- Empty State Container -->
+<div class="relative z-10 flex flex-col items-center justify-center text-center max-w-lg mx-auto bg-surface-container-lowest/50 backdrop-blur-sm p-12 rounded-[2rem] border border-outline-variant/10 shadow-[0_8px_32px_-8px_rgba(106,28,246,0.05)]">
+<!-- Illustrative Graphic Placeholder (CSS Gradient & Icon representation) -->
+<div class="relative w-48 h-48 mb-8 flex items-center justify-center">
+<!-- Floating geometric shapes -->
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container to-surface-container-lowest rounded-[2.5rem] rotate-12 opacity-60"></div>
+<div class="absolute inset-0 bg-gradient-to-tr from-secondary-container to-surface-container-lowest rounded-[2.5rem] -rotate-6 opacity-80 shadow-[0_16px_32px_-12px_rgba(106,28,246,0.15)]"></div>
+<!-- Central Icon -->
+<div class="relative z-10 w-24 h-24 bg-surface-container-lowest rounded-full flex items-center justify-center shadow-xl shadow-primary/10 border border-outline-variant/10">
+<span class="material-symbols-outlined text-6xl text-primary" style="font-variation-settings: 'FILL' 1;">sports_soccer</span>
+</div>
+<!-- Decorative small icons floating -->
+<div class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg shadow-primary/5 animate-pulse">
+<span class="material-symbols-outlined text-secondary text-sm">schedule</span>
+</div>
+<div class="absolute bottom-4 left-4 w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg shadow-tertiary/5">
+<span class="material-symbols-outlined text-tertiary text-lg">stadium</span>
+</div>
+</div>
+<!-- Typography -->
+<h2 class="text-3xl font-headline font-bold text-on-surface mb-3 tracking-tight">لا توجد مباريات مجدولة بعد</h2>
+<p class="text-on-surface-variant font-body mb-10 text-lg leading-relaxed max-w-md">
+                قم بإعداد أول مباراة لفريقك وابدأ في تتبع الأداء والإحصائيات مباشرة من هنا.
+            </p>
+<!-- Primary CTA -->
+<button class="bg-gradient-to-r from-primary to-primary-dim text-on-primary font-headline font-semibold text-lg py-4 px-10 rounded-full shadow-[0_12px_24px_-8px_rgba(106,28,246,0.4)] hover:shadow-[0_16px_32px_-8px_rgba(106,28,246,0.5)] hover:-translate-y-1 transition-all duration-300 flex items-center group">
+<span class="material-symbols-outlined ml-3 text-xl group-hover:scale-110 transition-transform">add_circle</span>
+                إضافة أول مباراة
+            </button>
+</div>
+</main>
+<!-- BottomNavBar (Visible only on Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container-lowest/90 backdrop-blur-lg border-t border-outline-variant/15 z-40 px-6 py-3 flex justify-between items-center shadow-[0_-8px_24px_-4px_rgba(106,28,246,0.05)]">
+<a class="flex flex-col items-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl mb-1">dashboard</span>
+<span class="text-[10px] font-label font-medium">الرئيسية</span>
+</a>
+<a class="flex flex-col items-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl mb-1">groups</span>
+<span class="text-[10px] font-label font-medium">اللاعبين</span>
+</a>
+<a class="flex flex-col items-center text-primary transition-colors relative" href="#">
+<div class="absolute -top-1 w-8 h-1 bg-primary rounded-b-full"></div>
+<span class="material-symbols-outlined text-2xl mb-1" style="font-variation-settings: 'FILL' 1;">sports_soccer</span>
+<span class="text-[10px] font-label font-bold">المباريات</span>
+</a>
+<a class="flex flex-col items-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl mb-1">bar_chart</span>
+<span class="text-[10px] font-label font-medium">التقارير</span>
+</a>
+<a class="flex flex-col items-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl mb-1">menu</span>
+<span class="text-[10px] font-label font-medium">المزيد</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>صفحة التقارير الإحصائية - Kinetic Elite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#f7f0ff",
+                        "inverse-surface": "#0c0f11",
+                        "tertiary": "#9d365d",
+                        "on-surface-variant": "#595c5e",
+                        "on-error-container": "#510017",
+                        "secondary-fixed": "#d8caff",
+                        "surface-tint": "#6a1cf6",
+                        "inverse-primary": "#9d79ff",
+                        "secondary": "#652fe7",
+                        "on-background": "#2c2f31",
+                        "on-secondary-container": "#5000d2",
+                        "primary-dim": "#5d00e3",
+                        "background": "#f5f6f9",
+                        "surface-container-low": "#eff1f4",
+                        "on-secondary-fixed-variant": "#591bdc",
+                        "error": "#b41340",
+                        "surface-container-high": "#e0e3e6",
+                        "tertiary-fixed": "#ff8db2",
+                        "on-tertiary-fixed": "#380019",
+                        "outline-variant": "#abadb0",
+                        "on-primary-fixed": "#000000",
+                        "surface-container-highest": "#dadde1",
+                        "on-tertiary-fixed-variant": "#70103b",
+                        "on-error": "#ffefef",
+                        "error-container": "#f74b6d",
+                        "primary": "#6a1cf6",
+                        "surface-bright": "#f5f6f9",
+                        "primary-fixed-dim": "#a07dff",
+                        "surface-variant": "#dadde1",
+                        "secondary-container": "#d8caff",
+                        "outline": "#75777a",
+                        "primary-fixed": "#ac8eff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-dim": "#8d2951",
+                        "on-tertiary-container": "#640332",
+                        "on-surface": "#2c2f31",
+                        "surface": "#f5f6f9",
+                        "tertiary-fixed-dim": "#f57ca5",
+                        "on-primary-container": "#2a0070",
+                        "surface-dim": "#d1d5d9",
+                        "secondary-fixed-dim": "#cabaff",
+                        "on-secondary-fixed": "#3b00a0",
+                        "on-tertiary": "#ffeff1",
+                        "tertiary-container": "#ff8db2",
+                        "primary-container": "#ac8eff",
+                        "on-primary-fixed-variant": "#350088",
+                        "on-primary": "#f7f0ff",
+                        "inverse-on-surface": "#9b9da0",
+                        "secondary-dim": "#5819db",
+                        "error-dim": "#a70138",
+                        "surface-container": "#e6e8ec"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: theme('colors.surface'); color: theme('colors.on-surface'); }
+        h1, h2, h3, h4, h5, h6, .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em; }
+        
+        .kinetic-gradient {
+            background: linear-gradient(135deg, theme('colors.primary') 0%, theme('colors.primary-dim') 100%);
+        }
+        
+        .ambient-shadow {
+            box-shadow: 0 32px 48px -4px rgba(106, 28, 246, 0.08);
+        }
+        
+        .ghost-border {
+            border: 1px solid theme('colors.outline-variant');
+            opacity: 0.15;
+        }
+
+        /* Chart mockups */
+        .chart-area {
+            background: linear-gradient(180deg, rgba(172, 142, 255, 0.3) 0%, rgba(172, 142, 255, 0) 100%);
+            border-top: 3px solid theme('colors.primary');
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="fixed right-0 top-0 h-full z-40 py-8 px-4 flex flex-col bg-slate-50/70 dark:bg-slate-900/70 backdrop-blur-xl h-screen w-72 rounded-l-3xl border-none shadow-[32px_0_48px_-4px_rgba(106,28,246,0.08)] hidden md:flex" style="transform: scaleX(-1);">
+<div style="transform: scaleX(-1);">
+<div class="mb-10 px-4">
+<h1 class="text-xl font-extrabold tracking-tighter text-violet-700 dark:text-violet-400 font-headline">Kinetic Elite</h1>
+<p class="text-xs text-on-surface-variant mt-1">Elite Performance Hub</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-violet-500 transition-colors font-['Plus_Jakarta_Sans'] font-medium tracking-tight text-sm hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-violet-500 transition-colors font-['Plus_Jakarta_Sans'] font-medium tracking-tight text-sm hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Athletes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-violet-500 transition-colors font-['Plus_Jakarta_Sans'] font-medium tracking-tight text-sm hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="fitness_center">fitness_center</span>
+<span>Training</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-violet-500 transition-colors font-['Plus_Jakarta_Sans'] font-medium tracking-tight text-sm hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Finances</span>
+</a>
+<a class="relative flex items-center gap-3 px-4 py-3 text-violet-700 dark:text-violet-300 font-bold before:absolute before:right-0 before:h-8 before:w-1.5 before:bg-violet-600 before:rounded-l-full before:shadow-[4px_0_12px_rgba(106,28,246,0.4)] font-['Plus_Jakarta_Sans'] tracking-tight text-sm bg-primary-container/10 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="analytics" data-weight="fill" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-violet-500 transition-colors font-['Plus_Jakarta_Sans'] font-medium tracking-tight text-sm hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="mt-auto">
+<button class="w-full kinetic-gradient text-white rounded-full py-3 px-4 font-headline text-sm font-semibold mb-4 shadow-lg hover:opacity-90 transition-opacity flex justify-center items-center gap-2 active:scale-95 duration-150">
+<span class="material-symbols-outlined text-sm">add</span>
+                    New Report
+                </button>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-violet-500 transition-colors font-['Plus_Jakarta_Sans'] font-medium tracking-tight text-sm hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span>Help Center</span>
+</a>
+<div class="mt-4 flex items-center gap-3 px-4">
+<img alt="Academy Director Profile" class="w-10 h-10 rounded-full object-cover" data-alt="professional portrait of a confident sports academy director in a modern office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUYvj2pWfI9E17Ljh6ryBuoOHpMl2ZPleSwcm4Y2fsFEEzzveu7Kux92YLWwl2j3YnHF4Bcw3Yt1tlgYO_HHIP69vSA-c_BD9ky4IpsYfHkkqmUsPrtzEzcaK4_fom5XlA8356saikiOSQHxruvu37LhxsfaWiOvkAl4V5f5_nS26zAWuXCxpAElXYGk5FU1c6_UEsTeR9KJfUz6c3TNoVmEs3kA_BKHJDKmbBOQuSRG9MfWdkWaCX37xRpmNtmh0vx8DAQEz6iE8"/>
+<div>
+<p class="text-sm font-semibold font-headline text-on-surface">Director</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:mr-72 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-slate-50 dark:bg-slate-950 w-full h-20 flex justify-between items-center px-8 z-30 sticky top-0 bg-slate-100 dark:bg-slate-900/50">
+<div class="flex items-center gap-6">
+<h2 class="hidden md:block text-lg font-black text-slate-900 dark:text-slate-50 font-['Plus_Jakarta_Sans']">Performance Analytics</h2>
+<nav class="hidden lg:flex gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 font-['Plus_Jakarta_Sans'] text-sm font-semibold hover:opacity-80 transition-opacity" href="#">Overview</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 font-['Plus_Jakarta_Sans'] text-sm font-semibold hover:opacity-80 transition-opacity" href="#">Revenue</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 font-['Plus_Jakarta_Sans'] text-sm font-semibold hover:opacity-80 transition-opacity" href="#">Attendance</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 font-['Plus_Jakarta_Sans'] text-sm font-semibold hover:opacity-80 transition-opacity" href="#">Athletes</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex bg-surface-container-highest rounded-full px-4 py-2 items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-32 font-body" dir="rtl" placeholder="بحث..." type="text"/>
+</div>
+<button class="text-slate-500 hover:text-violet-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-slate-500 hover:text-violet-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+</button>
+<button class="kinetic-gradient text-white px-4 py-2 rounded-full text-sm font-semibold font-headline shadow-md hover:opacity-90 transition-opacity ml-4">
+                    Export Data
+                </button>
+<img alt="Director Avatar" class="w-8 h-8 rounded-full object-cover ml-2 md:hidden" data-alt="professional portrait of a confident sports academy director in a modern office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIqGefNgMz2IJAir62X3V1qj7kWqwMvAhtCzuJxip5MoGIzmjgTAi7x5JMhEFGm7f6idImPoLoZNmU98d4FYnKd1uO0W6IUuEB7vpD5hY8gqPZ_9hM-rhrWniz-70osUm_Tu_G3kpolLOu06LGmu4-ltkdXSt--uaGCoZ2hs86OsmYmZWdbKVtRVgJaWDex_Srx2U0WY5yJsgTdNpBnYvl6OC3Z6vhgvXxiE93JCw0Y7frSoOY49QG_NRsEtLRkhVhjonaKjGbT-c"/>
+</div>
+</header>
+<!-- Page Content -->
+<div class="flex-1 p-6 lg:p-10 bg-surface-container-low">
+<!-- Header & Filters -->
+<div class="mb-8 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+<div>
+<h1 class="text-3xl font-bold font-headline text-on-surface mb-2 tracking-tight">التقارير الإحصائية</h1>
+<p class="text-on-surface-variant text-sm font-body">نظرة عامة على الأداء المالي والرياضي للأكاديمية.</p>
+</div>
+<div class="flex flex-wrap gap-3 bg-surface-container-lowest p-2 rounded-xl ambient-shadow">
+<select class="bg-surface border-none rounded-lg text-sm font-body focus:ring-primary text-on-surface py-2 pr-8 pl-4 appearance-none cursor-pointer">
+<option>الشهر الماضي</option>
+<option>هذا العام</option>
+<option>مخصص</option>
+</select>
+<select class="bg-surface border-none rounded-lg text-sm font-body focus:ring-primary text-on-surface py-2 pr-8 pl-4 appearance-none cursor-pointer">
+<option>جميع المجموعات</option>
+<option>U-14</option>
+<option>Elite U17</option>
+</select>
+<select class="bg-surface border-none rounded-lg text-sm font-body focus:ring-primary text-on-surface py-2 pr-8 pl-4 appearance-none cursor-pointer">
+<option>تقرير شامل</option>
+<option>الحضور</option>
+<option>الإيرادات</option>
+</select>
+</div>
+</div>
+<!-- Summary Cards (Bento Grid Style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 ambient-shadow relative overflow-hidden">
+<div class="absolute top-0 right-0 w-full h-1 kinetic-gradient"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary-container/20 rounded-lg text-primary">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+<span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[10px]">trending_up</span> 12%
+                        </span>
+</div>
+<p class="text-on-surface-variant text-sm font-body mb-1">إجمالي الإيرادات (هذا الشهر)</p>
+<h3 class="text-3xl font-bold font-headline text-on-surface">45,200 <span class="text-lg text-on-surface-variant">ر.س</span></h3>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 ambient-shadow relative overflow-hidden">
+<div class="absolute top-0 right-0 w-full h-1 bg-secondary"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary-container/30 rounded-lg text-secondary">
+<span class="material-symbols-outlined">fact_check</span>
+</div>
+<span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[10px]">trending_up</span> 4%
+                        </span>
+</div>
+<p class="text-on-surface-variant text-sm font-body mb-1">متوسط نسبة الحضور</p>
+<h3 class="text-3xl font-bold font-headline text-on-surface">92.4%</h3>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 ambient-shadow relative overflow-hidden">
+<div class="absolute top-0 right-0 w-full h-1 bg-tertiary"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-tertiary-container/30 rounded-lg text-tertiary">
+<span class="material-symbols-outlined">groups</span>
+</div>
+<span class="text-xs font-semibold text-on-surface-variant bg-surface px-2 py-1 rounded-full flex items-center gap-1">
+                            مستقر
+                        </span>
+</div>
+<p class="text-on-surface-variant text-sm font-body mb-1">الرياضيين النشطين</p>
+<h3 class="text-3xl font-bold font-headline text-on-surface">342</h3>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 ambient-shadow relative overflow-hidden">
+<div class="absolute top-0 right-0 w-full h-1 bg-primary-fixed-dim"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary-container/20 rounded-lg text-primary-fixed-dim">
+<span class="material-symbols-outlined">emoji_events</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm font-body mb-1">المجموعة الأفضل أداءً</p>
+<h3 class="text-2xl font-bold font-headline text-on-surface mt-2">Elite U17</h3>
+<p class="text-xs text-primary mt-1 font-semibold">بناءً على التقييمات</p>
+</div>
+</div>
+<!-- Main Charts Section -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-8">
+<!-- Revenue Chart (Spans 2 columns) -->
+<div class="xl:col-span-2 bg-surface-container-lowest rounded-2xl p-6 ambient-shadow flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-bold font-headline text-on-surface">الإيرادات مقابل المصروفات (6 أشهر)</h3>
+<button class="text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Chart Mockup -->
+<div class="flex-1 relative min-h-[300px] w-full flex items-end pt-10">
+<!-- Y-axis labels -->
+<div class="absolute right-0 top-0 h-full flex flex-col justify-between text-xs text-on-surface-variant pb-8 pr-2">
+<span>50k</span>
+<span>40k</span>
+<span>30k</span>
+<span>20k</span>
+<span>10k</span>
+<span>0</span>
+</div>
+<!-- Grid lines -->
+<div class="absolute inset-0 mr-8 mb-8 border-b border-surface-container-high flex flex-col justify-between">
+<div class="w-full border-t border-surface-container-high border-dashed opacity-50"></div>
+<div class="w-full border-t border-surface-container-high border-dashed opacity-50"></div>
+<div class="w-full border-t border-surface-container-high border-dashed opacity-50"></div>
+<div class="w-full border-t border-surface-container-high border-dashed opacity-50"></div>
+<div class="w-full border-t border-surface-container-high border-dashed opacity-50"></div>
+<div></div>
+</div>
+<!-- Area Chart Graphic -->
+<div class="w-full h-[80%] mr-8 mb-8 relative">
+<div class="absolute bottom-0 w-full h-[80%] chart-area rounded-t-lg" style="clip-path: polygon(0 100%, 0 60%, 20% 40%, 40% 50%, 60% 20%, 80% 30%, 100% 10%, 100% 100%);"></div>
+<!-- Secondary Line -->
+<svg class="absolute bottom-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<path d="M0,80 L20,70 L40,85 L60,60 L80,65 L100,50" fill="none" stroke="#9d365d" stroke-dasharray="4,4" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+<!-- X-axis labels -->
+<div class="absolute bottom-0 w-full mr-8 flex justify-between text-xs text-on-surface-variant pr-4 pl-4">
+<span>يناير</span>
+<span>فبراير</span>
+<span>مارس</span>
+<span>أبريل</span>
+<span>مايو</span>
+<span>يونيو</span>
+</div>
+</div>
+<!-- Legend -->
+<div class="flex justify-center gap-6 mt-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-sm font-body text-on-surface-variant">الإيرادات</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-tertiary"></div>
+<span class="text-sm font-body text-on-surface-variant">المصروفات</span>
+</div>
+</div>
+</div>
+<!-- Attendance Bar Chart -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 ambient-shadow flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-bold font-headline text-on-surface">أنماط الحضور</h3>
+<button class="text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-4 relative pt-6">
+<!-- Bar 1 -->
+<div class="flex items-center gap-3">
+<span class="w-12 text-xs text-on-surface-variant font-semibold">Elite U17</span>
+<div class="flex-1 h-6 bg-surface-container-high rounded-r-full overflow-hidden">
+<div class="h-full bg-primary rounded-r-full" style="width: 95%;"></div>
+</div>
+<span class="text-sm font-bold">95%</span>
+</div>
+<!-- Bar 2 -->
+<div class="flex items-center gap-3">
+<span class="w-12 text-xs text-on-surface-variant font-semibold">U-14</span>
+<div class="flex-1 h-6 bg-surface-container-high rounded-r-full overflow-hidden">
+<div class="h-full bg-primary-fixed-dim rounded-r-full" style="width: 88%;"></div>
+</div>
+<span class="text-sm font-bold">88%</span>
+</div>
+<!-- Bar 3 -->
+<div class="flex items-center gap-3">
+<span class="w-12 text-xs text-on-surface-variant font-semibold">U-12</span>
+<div class="flex-1 h-6 bg-surface-container-high rounded-r-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-r-full" style="width: 92%;"></div>
+</div>
+<span class="text-sm font-bold">92%</span>
+</div>
+<!-- Bar 4 -->
+<div class="flex items-center gap-3">
+<span class="w-12 text-xs text-on-surface-variant font-semibold">Dev U10</span>
+<div class="flex-1 h-6 bg-surface-container-high rounded-r-full overflow-hidden">
+<div class="h-full bg-surface-dim rounded-r-full" style="width: 78%;"></div>
+</div>
+<span class="text-sm font-bold">78%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Top Performers Table -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 ambient-shadow overflow-hidden">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-bold font-headline text-on-surface">أفضل الرياضيين أداءً</h3>
+<div class="flex gap-2">
+<button class="px-4 py-2 border border-outline-variant text-primary rounded-lg text-sm font-semibold hover:bg-surface-container-high transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">download</span>
+                            PDF
+                        </button>
+<button class="px-4 py-2 border border-outline-variant text-primary rounded-lg text-sm font-semibold hover:bg-surface-container-high transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">download</span>
+                            CSV
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-right border-collapse">
+<thead>
+<tr class="text-xs uppercase tracking-wider text-on-surface-variant border-b border-surface-container-low">
+<th class="pb-3 font-semibold">اللاعب</th>
+<th class="pb-3 font-semibold">المجموعة</th>
+<th class="pb-3 font-semibold">الحضور</th>
+<th class="pb-3 font-semibold">نقاط الأداء</th>
+<th class="pb-3 font-semibold text-center">الإجراء</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<!-- Row 1 -->
+<tr class="border-b border-surface-container-low hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 flex items-center gap-3">
+<img alt="Player" class="w-10 h-10 rounded-full object-cover" data-alt="portrait of a young male athlete looking determined on a sports field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfeyAqPSRTT80Swz1JETU4LNOtve-8WwVaCL7dCqJDyATSnB2QTo5pXeSSMXEqYjgYu14-EWAtX96Z8sLRHiwaJhWOaRnOI5izmpXBODE6UypJiwUHykzKWTpsweeAMxMA4dI0FXGG3qkSHbTGem3ZIRK3m1KuKSuXNzSzN6wYUfC0DRPz29Dex2Ok6-uw6292B13DCvF3-KpVO4GLkcZy-wnl0Wy2n6uh9SvGDehsThZDRtxyGq8sMReRWrFSDifCa8oU1juHv9E"/>
+<span class="font-bold text-on-surface">أحمد محمود</span>
+</td>
+<td class="py-4 text-on-surface-variant">Elite U17</td>
+<td class="py-4"><span class="text-emerald-600 bg-emerald-50 px-2 py-1 rounded-md font-semibold">100%</span></td>
+<td class="py-4 font-bold text-primary">9.8</td>
+<td class="py-4 text-center">
+<button class="text-primary hover:text-primary-dim"><span class="material-symbols-outlined">visibility</span></button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-surface-container-low hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 flex items-center gap-3">
+<img alt="Player" class="w-10 h-10 rounded-full object-cover" data-alt="portrait of a young male athlete in training gear" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAttF3HcLS2SdpYLGYRDJwhKyeo9kh8mgG1qscMPeL777_C2mH65FG-oWw1SSE9zC0AEt9DI83OPbTUY8nxXRSlCm-TbO2-17cSkBjblqM3vt_QszHtL4MnJ5I4Q-A2RYupFpG7qMxK1Ew6LS9Bd8c7kiKeg2WfrWcG9_QHV5xycRoSZeAn7hamHxZUh7UVKUfmuN2DXiB-yNW1EbFSXm-pbthHCKCemeL1ZYamnshgsH4YQuV3LRtpJ9uu_8OCjyRE5R1CaEhcWQI"/>
+<span class="font-bold text-on-surface">طارق زيدان</span>
+</td>
+<td class="py-4 text-on-surface-variant">U-14</td>
+<td class="py-4"><span class="text-emerald-600 bg-emerald-50 px-2 py-1 rounded-md font-semibold">98%</span></td>
+<td class="py-4 font-bold text-primary">9.5</td>
+<td class="py-4 text-center">
+<button class="text-primary hover:text-primary-dim"><span class="material-symbols-outlined">visibility</span></button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 flex items-center gap-3">
+<img alt="Player" class="w-10 h-10 rounded-full object-cover" data-alt="portrait of a focused young male athlete" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSWe-yoEFr1XKUl17zQAh12sGGgP1-5ANrp0Cd6md12je-XziEFbBsBauNeAxw5tgZhFXP8Ha09ZXDe3djE41nfVLqqy72wF8UqfXIdlFPRtbE22_Tzq3Yn6wJlLLD1oXU58q0T05qgWer-EjcdOMq5Xd8vcOPAkAxc3tDpVChq649nN2Y7pIruytIkKS8F81-e8Z7Di2Jgf0FRFcGcqmFUzYTK_EL3v5h5DDqcvvZOvb4_2TlhcjV7kArxg-rnNo3tsj3CevuwVA"/>
+<span class="font-bold text-on-surface">ياسين إبراهيم</span>
+</td>
+<td class="py-4 text-on-surface-variant">Elite U17</td>
+<td class="py-4"><span class="text-emerald-600 bg-emerald-50 px-2 py-1 rounded-md font-semibold">95%</span></td>
+<td class="py-4 font-bold text-primary">9.2</td>
+<td class="py-4 text-center">
+<button class="text-primary hover:text-primary-dim"><span class="material-symbols-outlined">visibility</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</body></html>

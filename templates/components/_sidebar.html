@@ -1,0 +1,36 @@
+{% load static %}
+<nav class="fixed start-0 top-0 h-screen w-72 z-50 bg-surface-container-lowest/70 dark:bg-surface-container-low/70 backdrop-blur-[20px] shadow-2xl shadow-primary/10 dark:shadow-black/20 flex flex-col py-8 border-e border-outline-variant/10 hidden md:flex">
+    <div class="px-8 mb-10 text-center md:text-start">
+        <h1 class="text-2xl font-black bg-gradient-to-br from-primary to-primary-dim bg-clip-text text-transparent font-headline tracking-tight">{{ academy.name|default:"Kinetic Elite" }}</h1>
+        <p class="text-on-surface-variant text-sm font-label mt-1">إدارة الأكاديمية</p>
+    </div>
+    
+    <div class="flex-1 overflow-y-auto w-full">
+        <ul class="space-y-1">
+            {% with current_app=request.resolver_match.app_name %}
+
+            {% include 'components/_nav_item.html' with url_name='dashboard:index' app_name='dashboard' icon='dashboard' label='الرئيسية' %}
+            {% include 'components/_nav_item.html' with url_name='players:list' app_name='players' icon='person' label='اللاعبين' %}
+            {% include 'components/_nav_item.html' with url_name='groups:list' app_name='groups' icon='groups' label='المجموعات' %}
+            {% include 'components/_nav_item.html' with url_name='attendance:daily' app_name='attendance' icon='how_to_reg' label='الحضور' %}
+            {% include 'components/_nav_item.html' with url_name='training:schedule' app_name='training' icon='fitness_center' label='التدريبات' %}
+            {% include 'components/_nav_item.html' with url_name='matches:list' app_name='matches' icon='sports_soccer' label='المباريات' %}
+            {% include 'components/_nav_item.html' with url_name='finance:overview' app_name='finance' icon='payments' label='المالية' %}
+            {% include 'components/_nav_item.html' with url_name='shop:products' app_name='shop' icon='shopping_basket' label='المتجر' %}
+            {% include 'components/_nav_item.html' with url_name='reports:analytics' app_name='reports' icon='analytics' label='التقارير' %}
+            {% include 'components/_nav_item.html' with url_name='settings_app:settings' app_name='settings_app' icon='settings' label='الإعدادات' %}
+
+            {% endwith %}
+        </ul>
+    </div>
+    
+    <div class="px-4 mt-auto space-y-3">
+        <form action="{% url 'accounts:logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="w-full bg-surface-container-high text-error rounded-full py-3 font-headline font-bold text-sm shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 hover:bg-error/10">
+                <span class="material-symbols-outlined">logout</span>
+                تسجيل الخروج
+            </button>
+        </form>
+    </div>
+</nav>

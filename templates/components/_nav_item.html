@@ -1,0 +1,6 @@
+<li>
+    <a href="{% url url_name %}" class="flex items-center gap-4 {% if current_app == app_name %}bg-gradient-to-r from-primary to-primary-dim text-on-primary rounded-full mx-4 shadow-lg shadow-primary/30 dark:shadow-black/40{% else %}text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim{% endif %} px-6 mx-4 py-3 font-headline font-semibold text-sm transition-all hover:scale-[1.02] active:scale-95">
+        <span class="material-symbols-outlined {% if current_app == app_name %}icon-filled{% else %}icon-outlined{% endif %}">{{ icon }}</span>
+        {{ label }}
+    </a>
+</li>

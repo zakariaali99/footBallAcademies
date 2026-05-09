@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %}المتجر الرياضي{% block title %}
+{% block page_title %}المتجر الرياضي{% endblock %}
+
+{% block content %}
+
+<div class="flex justify-between items-center mb-8">
+    <div class="flex gap-4">
+        <div class="stat-card py-2 px-6 flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary">inventory_2</span>
+            <div>
+                <p class="text-[10px] text-on-surface-variant font-bold leading-none">إجمالي المنتجات</p>
+                <p class="text-lg font-black leading-none">{{ products|length }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="flex gap-4">
+        <a href="{% url 'shop:add_product' %}" class="px-6 py-3 rounded-full border border-primary text-primary font-headline font-bold hover:bg-primary/5 transition-colors flex items-center gap-2">
+            <span class="material-symbols-outlined">add_box</span>
+            <span>إضافة منتج</span>
+        </a>
+        <a href="{% url 'shop:record_sale' %}" class="btn-primary">
+            <span class="material-symbols-outlined">shopping_cart_checkout</span>
+            <span>تسجيل عملية بيع</span>
+        </a>
+    </div>
+</div>
+
+<div class="card-section">
+    <div class="overflow-x-auto">
+        <table class="w-full text-right border-collapse">
+            <thead>
+                <tr class="text-on-surface-variant text-sm border-b border-outline-variant/10">
+                    <th class="pb-4 font-bold">المنتج</th>
+                    <th class="pb-4 font-bold">السعر</th>
+                    <th class="pb-4 font-bold">الكمية المتاحة</th>
+                    <th class="pb-4 font-bold">الحالة</th>
+                    <th class="pb-4 font-bold text-left">الإجراءات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in products %}
+                <tr class="border-b border-outline-variant/5 last:border-0 hover:bg-surface-container-low transition-colors group">
+                    <td class="py-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined">{{ p.icon }}</span>
+                            </div>
+                            <div>
+                                <p class="font-bold text-on-surface">{{ p.name }}</p>
+                                <p class="text-[10px] text-on-surface-variant">{{ p.description|truncatechars:30 }}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-4 font-black text-primary">
+                        {{ p.price|intcomma }} {{ academy.currency_symbol }}
+                    </td>
+                    <td class="py-4">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold">{{ p.quantity }}</span>
+                            {% if p.quantity < 5 %}
+                                <span class="material-symbols-outlined text-error text-[18px]">warning</span>
+                            {% endif %}
+                        </div>
+                    </td>
+                    <td class="py-4">
+                        <span class="badge {% if p.quantity > 0 %}badge-success{% else %}badge-error{% endif %}">
+                            {% if p.quantity > 0 %}متوفر{% else %}نفذ من المخزن{% endif %}
+                        </span>
+                    </td>
+                    <td class="py-4 text-left">
+                        <div class="flex justify-end gap-2">
+                            <button class="p-2 rounded-full hover:bg-primary-fixed/20 text-on-surface-variant"><span class="material-symbols-outlined">edit</span></button>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="py-12 text-center text-on-surface-variant">لا توجد منتجات مسجلة</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

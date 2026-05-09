@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}جدول التدريبات{% endblock %}
+{% block page_title %}الجدول التدريبي للأكاديمية{% endblock %}
+
+{% block content %}
+
+<div class="flex justify-between items-center mb-8">
+    <div class="flex items-center gap-4">
+        <h3 class="text-on-surface-variant font-bold">التدريبات القادمة</h3>
+    </div>
+    <a href="{% url 'training:add' %}" class="btn-primary">
+        <span class="material-symbols-outlined">add_task</span>
+        <span>برمجة حصة تدريبية</span>
+    </a>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <!-- Upcoming Trainings -->
+    <div class="space-y-4">
+        {% for t in upcoming %}
+        <div class="bg-surface-container-low border border-outline-variant/10 rounded-2xl p-6 flex flex-col md:flex-row gap-6 relative overflow-hidden group hover:border-primary/30 transition-all shadow-sm">
+            <div class="absolute left-0 top-0 w-2 h-full bg-primary"></div>
+            
+            <div class="flex flex-col items-center justify-center min-w-[100px] border-l border-outline-variant/10 pl-6">
+                <span class="text-xs font-bold text-on-surface-variant mb-1">{{ t.date|date:"l" }}</span>
+                <span class="text-3xl font-black text-primary">{{ t.date|date:"d" }}</span>
+                <span class="text-xs font-bold text-on-surface-variant">{{ t.date|date:"M" }}</span>
+            </div>
+            
+            <div class="flex-1">
+                <div class="flex justify-between items-start mb-2">
+                    <h4 class="text-xl font-headline font-black text-on-surface">{{ t.title }}</h4>
+                    <span class="badge border border-outline-variant/20 bg-surface-container-highest text-on-surface font-bold font-body" dir="ltr">{{ t.start_time|time:"H:i" }} - {{ t.end_time|time:"H:i" }}</span>
+                </div>
+                
+                <p class="text-sm font-bold text-on-surface-variant mb-4">المجموعة: {{ t.group.name }}</p>
+                
+                <div class="flex flex-wrap gap-4 text-xs font-bold text-primary">
+                    <span class="flex items-center gap-1 bg-primary/5 px-2 py-1 rounded-md"><span class="material-symbols-outlined text-[14px]">sports</span> الكابتن {% firstof t.coach.get_full_name t.group.coach.get_full_name "غير محدد" %}</span>
+                    <span class="flex items-center gap-1 bg-primary/5 px-2 py-1 rounded-md"><span class="material-symbols-outlined text-[14px]">location_on</span> {{ t.field_name|default:"غير محدد" }}</span>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="card-section text-center py-12 text-on-surface-variant">
+            <span class="material-symbols-outlined text-4xl opacity-50 mb-2">event_busy</span>
+            <p class="font-bold">لا توجد تدريبات مجدولة قادمة</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Past Trainings (History) -->
+    <div class="card-section self-start">
+        <h3 class="text-lg font-headline font-bold mb-6">التدريبات السابقة</h3>
+        <div class="space-y-4">
+            {% for t in past %}
+            <div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/5">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-lg bg-surface-container-high flex flex-col items-center justify-center">
+                        <span class="text-[10px] text-on-surface-variant leading-none">{{ t.date|date:"M" }}</span>
+                        <span class="font-black leading-none mt-1">{{ t.date|date:"d" }}</span>
+                    </div>
+                    <div>
+                        <p class="font-bold text-sm">{{ t.title }}</p>
+                        <p class="text-[10px] text-on-surface-variant truncate w-32">{{ t.group.name }}</p>
+                    </div>
+                </div>
+                <a href="{% url 'attendance:daily' %}?group={{ t.group.pk }}" class="text-xs text-primary font-bold hover:underline">مراجعة الحضور</a>
+            </div>
+            {% empty %}
+            <p class="text-center text-sm text-on-surface-variant">لا توجد سجلات سابقة</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+db.sqlite3
+.env
+media/
+static/
+.vscode/
+SYSTEM_SCAN_REPORT.md
+academy_management_system_plan_django_local.md

@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %}المالية{% endblock %}
+{% block page_title %}الإدارة المالية{% endblock %}
+
+{% block content %}
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+    <div class="stat-card border-r-4 border-success">
+        <p class="text-on-surface-variant text-sm font-medium mb-1">إجمالي الإيرادات</p>
+        <h3 class="text-3xl font-black text-on-surface">{{ total_payments|floatformat:2|intcomma }} <span class="text-sm font-medium">{{ academy.currency_symbol }}</span></h3>
+    </div>
+    <div class="stat-card border-r-4 border-error">
+        <p class="text-on-surface-variant text-sm font-medium mb-1">إجمالي المصروفات</p>
+        <h3 class="text-3xl font-black text-on-surface">{{ total_expenses|floatformat:2|intcomma }} <span class="text-sm font-medium">{{ academy.currency_symbol }}</span></h3>
+    </div>
+    <div class="stat-card border-r-4 border-primary">
+        <p class="text-on-surface-variant text-sm font-medium mb-1">صافي الربح</p>
+        <h3 class="text-3xl font-black text-primary">{{ net_profit|floatformat:2|intcomma }} <span class="text-sm font-medium">{{ academy.currency_symbol }}</span></h3>
+    </div>
+</div>
+
+<div class="flex justify-end gap-4 mb-8">
+    <a href="{% url 'finance:add_expense' %}" class="px-6 py-3 rounded-full border border-error text-error font-headline font-bold hover:bg-error/5 transition-colors flex items-center gap-2">
+        <span class="material-symbols-outlined">remove_circle_outline</span>
+        <span>تسجيل مصروف</span>
+    </a>
+    <a href="{% url 'finance:add_payment' %}" class="btn-primary">
+        <span class="material-symbols-outlined">add_card</span>
+        <span>تسجيل دفعة جديدة</span>
+    </a>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <!-- Recent Payments -->
+    <div class="card-section">
+        <h3 class="text-xl font-headline font-bold mb-6">أحدث المدفوعات (إيرادات)</h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-right">
+                <thead>
+                    <tr class="text-xs text-on-surface-variant border-b border-outline-variant/10">
+                        <th class="pb-3">اللاعب</th>
+                        <th class="pb-3">المبلغ</th>
+                        <th class="pb-3">التاريخ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in recent_payments %}
+                    <tr class="border-b border-outline-variant/5 last:border-0 hover:bg-surface-container-low transition-colors">
+                        <td class="py-3 font-bold">{{ p.player.full_name }}</td>
+                        <td class="py-3 font-black text-success">{{ p.amount|intcomma }}</td>
+                        <td class="py-3 text-xs text-on-surface-variant">{{ p.date|date:"Y/m/d" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="3" class="py-10 text-center text-on-surface-variant">لا توجد مدفوعات</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Recent Expenses -->
+    <div class="card-section">
+        <h3 class="text-xl font-headline font-bold mb-6">أحدث المصروفات</h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-right">
+                <thead>
+                    <tr class="text-xs text-on-surface-variant border-b border-outline-variant/10">
+                        <th class="pb-3">الوصف</th>
+                        <th class="pb-3">المبلغ</th>
+                        <th class="pb-3">التاريخ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in recent_expenses %}
+                    <tr class="border-b border-outline-variant/5 last:border-0 hover:bg-surface-container-low transition-colors">
+                        <td class="py-3 font-bold">{{ e.title }}</td>
+                        <td class="py-3 font-black text-error">{{ e.amount|intcomma }}</td>
+                        <td class="py-3 text-xs text-on-surface-variant">{{ e.date|date:"Y/m/d" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="3" class="py-10 text-center text-on-surface-variant">لا توجد مصروفات</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

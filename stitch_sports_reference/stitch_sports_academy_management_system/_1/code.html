@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add/Edit Player - Kinetic Elite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#380019",
+                        "surface-variant": "#dadde1",
+                        "secondary": "#652fe7",
+                        "surface-container-highest": "#dadde1",
+                        "on-surface-variant": "#595c5e",
+                        "primary": "#6a1cf6",
+                        "surface-container": "#e6e8ec",
+                        "on-primary": "#f7f0ff",
+                        "error-dim": "#a70138",
+                        "tertiary": "#9d365d",
+                        "outline": "#75777a",
+                        "primary-dim": "#5d00e3",
+                        "on-surface": "#2c2f31",
+                        "secondary-fixed-dim": "#cabaff",
+                        "error-container": "#f74b6d",
+                        "inverse-on-surface": "#9b9da0",
+                        "surface-tint": "#6a1cf6",
+                        "background": "#f5f6f9",
+                        "surface-container-low": "#eff1f4",
+                        "secondary-fixed": "#d8caff",
+                        "on-background": "#2c2f31",
+                        "primary-fixed": "#ac8eff",
+                        "on-error": "#ffefef",
+                        "on-secondary": "#f7f0ff",
+                        "primary-container": "#ac8eff",
+                        "primary-fixed-dim": "#a07dff",
+                        "surface-container-high": "#e0e3e6",
+                        "error": "#b41340",
+                        "secondary-container": "#d8caff",
+                        "on-primary-container": "#2a0070",
+                        "inverse-primary": "#9d79ff",
+                        "on-error-container": "#510017",
+                        "surface": "#f5f6f9",
+                        "on-primary-fixed-variant": "#350088",
+                        "on-tertiary": "#ffeff1",
+                        "inverse-surface": "#0c0f11",
+                        "on-primary-fixed": "#000000",
+                        "on-secondary-container": "#5000d2",
+                        "tertiary-fixed-dim": "#f57ca5",
+                        "surface-bright": "#f5f6f9",
+                        "secondary-dim": "#5819db",
+                        "surface-dim": "#d1d5d9",
+                        "tertiary-fixed": "#ff8db2",
+                        "tertiary-container": "#ff8db2",
+                        "on-secondary-fixed": "#3b00a0",
+                        "on-secondary-fixed-variant": "#591bdc",
+                        "outline-variant": "#abadb0",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-dim": "#8d2951",
+                        "on-tertiary-container": "#640332",
+                        "on-tertiary-fixed-variant": "#70103b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": [
+                            "Plus Jakarta Sans", "sans-serif"
+                        ],
+                        "body": [
+                            "Inter", "sans-serif"
+                        ],
+                        "label": [
+                            "Inter", "sans-serif"
+                        ]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased min-h-screen">
+<!-- SideNavBar Component -->
+<aside class="fixed left-0 top-0 h-screen w-72 z-50 bg-surface-container-highest/70 backdrop-blur-xl bg-slate-50 shadow-[4px_0_24px_rgba(0,0,0,0.02)] shadow-2xl shadow-violet-500/10 flex flex-col py-8 hidden md:flex">
+<div class="px-8 mb-10">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-primary-dim flex items-center justify-center text-white font-headline font-bold text-xl shadow-lg shadow-primary/30">
+                    KE
+                </div>
+<div>
+<h1 class="font-headline text-2xl font-black bg-gradient-to-br from-violet-600 to-purple-800 bg-clip-text text-transparent tracking-tight">Kinetic Elite</h1>
+<p class="text-xs text-on-surface-variant font-medium tracking-wide uppercase">Football Academy</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2 overflow-y-auto px-4 font-headline tracking-tight">
+<!-- Active Tab: Players -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container-low hover:scale-[1.02] transition-transform duration-200 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="font-semibold">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-full bg-gradient-to-r from-violet-600 to-purple-600 text-white shadow-lg shadow-violet-500/30 hover:scale-[1.02] transition-transform duration-200 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-xl fill" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-semibold">Players</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container-low hover:scale-[1.02] transition-transform duration-200 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-xl">groups</span>
+<span class="font-semibold">Groups</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container-low hover:scale-[1.02] transition-transform duration-200 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-xl">how_to_reg</span>
+<span class="font-semibold">Attendance</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container-low hover:scale-[1.02] transition-transform duration-200 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-xl">fitness_center</span>
+<span class="font-semibold">Trainings</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container-low hover:scale-[1.02] transition-transform duration-200 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-xl">sports_soccer</span>
+<span class="font-semibold">Matches</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container-low hover:scale-[1.02] transition-transform duration-200 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-xl">payments</span>
+<span class="font-semibold">Finance</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container-low hover:scale-[1.02] transition-transform duration-200 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-xl">shopping_basket</span>
+<span class="font-semibold">Shop</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container-low hover:scale-[1.02] transition-transform duration-200 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-xl">analytics</span>
+<span class="font-semibold">Reports</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container-low hover:scale-[1.02] transition-transform duration-200 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="font-semibold">Settings</span>
+</a>
+</nav>
+<div class="px-8 mt-8">
+<button class="w-full py-3 px-6 rounded-full bg-gradient-to-r from-primary to-primary-dim text-white font-headline font-semibold shadow-lg shadow-primary/20 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                New Session
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-72 min-h-screen flex flex-col relative">
+<!-- TopAppBar Component -->
+<header class="fixed top-0 right-0 left-0 md:left-72 h-20 z-40 bg-slate-50/80 backdrop-blur-md flex justify-between items-center px-6 md:px-12 w-full font-headline font-bold text-violet-600 transition-colors duration-200 border-none shadow-none">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Button -->
+<button class="md:hidden p-2 text-on-surface-variant hover:bg-surface-container rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant">search</span>
+<input class="pl-12 pr-4 py-2.5 bg-surface-container-lowest border border-outline-variant/30 rounded-full focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 w-64 text-sm font-body font-normal placeholder-outline text-on-surface transition-shadow shadow-sm" placeholder="Search players, groups..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-slate-400 hover:bg-violet-50 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2.5 w-2 h-2 bg-error rounded-full border border-surface-container-lowest"></span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-surface-container overflow-hidden cursor-pointer hover:ring-2 hover:ring-primary/50 transition-all">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="Close up portrait of a professional male administrator in a clean office setting, soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfn3KIZMBRY0QHko-JjiZ1AUaxlvf9zMgLL_ludhxWXMT_ebxyoLUW-gGkSum9DpEOymac2gvIxpIqbn69_O-pBKgXgcCZNMiXLbKxWDDEfRhj7cRxvBFMgkPOMpjprueYVHr_MYa-KJfMdXN3gG7kY1TUpqmcUgSs8CbfXFHOFD2gVAt499J2Pndi03sQLHAEtVhmx1zQiZ-kYw7ooeqaTeaQj6eH6V9gOuVWhr95oda4kLcxNsS3-OYFjQPpu10oWzgUaRIM0lc"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="pt-28 pb-12 px-6 md:px-12 flex-1">
+<!-- Page Header -->
+<div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 text-sm font-body text-outline mb-2">
+<a class="hover:text-primary transition-colors" href="#">Players</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-on-surface">Add New Player</span>
+</div>
+<h2 class="text-3xl md:text-4xl font-headline font-extrabold tracking-tight text-on-surface">Add New Player</h2>
+</div>
+</div>
+<!-- Form Container -->
+<div class="max-w-4xl bg-surface-container-lowest rounded-[24px] p-8 relative overflow-hidden">
+<!-- Decorative element -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+<form action="#" class="relative z-10" method="POST">
+<!-- Form Header & Image Upload -->
+<div class="flex flex-col md:flex-row gap-8 mb-10 items-start">
+<!-- Image Upload -->
+<div class="flex-shrink-0 flex flex-col items-center gap-4">
+<div class="w-32 h-32 rounded-full bg-surface-container-low border-2 border-dashed border-outline-variant/50 flex flex-col items-center justify-center text-outline-variant hover:border-primary hover:text-primary transition-colors cursor-pointer relative overflow-hidden group">
+<span class="material-symbols-outlined text-3xl mb-1 group-hover:scale-110 transition-transform">add_a_photo</span>
+<span class="text-xs font-body font-medium">Upload Photo</span>
+<!-- Simulated file input overlay -->
+<input class="absolute inset-0 opacity-0 cursor-pointer" type="file"/>
+</div>
+<p class="text-xs text-outline font-body text-center max-w-[120px]">JPG, PNG or GIF. Max size 2MB.</p>
+</div>
+<!-- Basic Info Fields -->
+<div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+<div class="space-y-2">
+<label class="block text-sm font-headline font-semibold text-on-surface tracking-wide" for="fullName">Full Name</label>
+<input class="w-full px-4 py-3 bg-surface border border-outline-variant/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary font-body text-on-surface placeholder-outline transition-all" id="fullName" name="fullName" placeholder="e.g. Marcus Rashford" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="block text-sm font-headline font-semibold text-on-surface tracking-wide" for="dob">Date of Birth</label>
+<div class="relative">
+<input class="w-full px-4 py-3 bg-surface border border-outline-variant/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary font-body text-on-surface transition-all appearance-none" id="dob" name="dob" type="date"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline pointer-events-none">calendar_month</span>
+</div>
+</div>
+<div class="space-y-2 md:col-span-2">
+<label class="block text-sm font-headline font-semibold text-on-surface tracking-wide" for="group">Squad / Group Assignment</label>
+<div class="relative">
+<select class="w-full px-4 py-3 bg-surface border border-outline-variant/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary font-body text-on-surface appearance-none transition-all cursor-pointer" id="group" name="group">
+<option disabled="" selected="" value="">Select a group</option>
+<option value="u18-elite">U18 Elite Squad</option>
+<option value="u16-pro">U16 Pro Development</option>
+<option value="u14-academy">U14 Academy</option>
+<option value="development">General Development</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-px w-full bg-surface-container-low mb-8"></div>
+<!-- Contact Information -->
+<div class="mb-10">
+<h3 class="text-sm font-headline font-bold text-on-surface-variant uppercase tracking-widest mb-6">Contact Information</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="block text-sm font-headline font-semibold text-on-surface tracking-wide" for="mobile">Player Mobile Number</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">smartphone</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface border border-outline-variant/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary font-body text-on-surface placeholder-outline transition-all" id="mobile" name="mobile" placeholder="+44 7000 000000" type="tel"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-sm font-headline font-semibold text-on-surface tracking-wide" for="parentPhone">Parent/Guardian Phone</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">call</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface border border-outline-variant/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary font-body text-on-surface placeholder-outline transition-all" id="parentPhone" name="parentPhone" placeholder="+44 7000 000000" type="tel"/>
+</div>
+</div>
+<div class="space-y-2 md:col-span-2">
+<label class="block text-sm font-headline font-semibold text-on-surface tracking-wide" for="address">Home Address</label>
+<textarea class="w-full px-4 py-3 bg-surface border border-outline-variant/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary font-body text-on-surface placeholder-outline transition-all resize-none" id="address" name="address" placeholder="Enter full residential address..." rows="3"></textarea>
+</div>
+</div>
+</div>
+<!-- Form Actions -->
+<div class="flex items-center justify-end gap-4 pt-6 border-t border-surface-container-low">
+<button class="px-6 py-3 rounded-full font-headline font-semibold text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200" type="button">
+                            Cancel
+                        </button>
+<button class="px-8 py-3 rounded-full bg-gradient-to-r from-primary to-primary-dim text-white font-headline font-semibold shadow-lg shadow-primary/20 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 flex items-center gap-2" type="submit">
+<span class="material-symbols-outlined text-sm">save</span>
+                            Save Player
+                        </button>
+</div>
+</form>
+</div>
+</div>
+</main>
+</body></html>

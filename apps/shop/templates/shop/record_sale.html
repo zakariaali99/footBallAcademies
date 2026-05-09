@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}تسجيل عملية بيع{% endblock %}
+{% block page_title %}بيع منتج جديد للاعب{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <div class="card-section">
+        <h3 class="text-xl font-headline font-bold mb-8">تفاصيل عملية البيع</h3>
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label class="form-label" for="{{ form.product.id_for_label }}">{{ form.product.label }}</label>
+                {{ form.product }}
+                {% if form.product.errors %}
+                    <p class="text-error text-sm mt-1">{{ form.product.errors.0 }}</p>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="{{ form.player.id_for_label }}">{{ form.player.label }}</label>
+                {{ form.player }}
+                {% if form.player.errors %}
+                    <p class="text-error text-sm mt-1">{{ form.player.errors.0 }}</p>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="{{ form.quantity.id_for_label }}">{{ form.quantity.label }}</label>
+                {{ form.quantity }}
+                {% if form.quantity.errors %}
+                    <p class="text-error text-sm mt-1">{{ form.quantity.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div class="flex justify-end gap-4 pt-4">
+                <a href="{% url 'shop:products' %}" class="px-8 py-3 rounded-full border border-outline-variant/30 text-on-surface font-headline font-bold hover:bg-surface-container-high transition-colors">إلغاء</a>
+                <button type="submit" class="btn-primary px-10">إتمام البيع</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

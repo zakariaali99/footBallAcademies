@@ -1,0 +1,106 @@
+{% load static %}
+<!DOCTYPE html>
+<html dir="rtl" lang="ar-ly">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | {{ academy.name }}</title>
+    <link rel="stylesheet" href="{% static 'fonts/style.css' %}">
+    <link rel="stylesheet" href="{% static 'fonts/material-symbols/style.css' %}">
+    <!-- Tailwind Offline Setup -->
+    <script src="{% static 'js/tailwind.js' %}"></script>
+    <script src="{% static 'js/tailwind-config.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}">
+    <style>
+        body {
+            background: linear-gradient(135deg, var(--surface) 0%, var(--surface-container-high) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            color: var(--on-surface);
+            transition: all 0.3s ease;
+        }
+        .login-card {
+            background: var(--surface-container-lowest);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-ambient);
+            max-width: 450px;
+            width: 100%;
+            padding: 3rem;
+            animation: slideUp 0.6s ease-out;
+            transition: background-color 0.3s ease;
+            border: 1px solid var(--outline-variant);
+        }
+        .dark .login-card {
+            background: rgba(33, 36, 38, 0.8);
+            border-color: rgba(74, 77, 80, 0.2);
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    <!-- Theme Initialization -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+</head>
+<body class="rtl">
+    
+    <div class="login-card">
+        <div class="flex flex-col items-center mb-10">
+            {% if academy.logo %}
+                <img src="{{ academy.logo.url }}" alt="Logo" class="w-24 h-24 rounded-3xl mb-4 shadow-lg">
+            {% else %}
+                <div class="w-24 h-24 rounded-3xl bg-primary-container/20 flex items-center justify-center mb-4">
+                    <span class="material-symbols-outlined text-primary text-5xl">sports_soccer</span>
+                </div>
+            {% endif %}
+            <h1 class="text-3xl font-headline font-black text-primary">{{ academy.name }}</h1>
+            <p class="text-on-surface-variant font-medium mt-2">تسجيل الدخول للنظام</p>
+        </div>
+        
+        {% if messages %}
+            {% for message in messages %}
+                <div class="p-4 rounded-xl mb-6 text-sm {% if message.tags == 'error' %}bg-error/10 text-error{% else %}bg-success-bg text-success{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label class="form-label">اسم المستخدم</label>
+                {{ form.username }}
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">كلمة المرور</label>
+                {{ form.password }}
+            </div>
+            
+            <button type="submit" class="btn-primary w-full py-4 mt-4 text-lg">
+                <span class="material-symbols-outlined">login</span>
+                <span>دخول</span>
+            </button>
+        </form>
+        
+        <div class="mt-8 text-center">
+            <p class="text-xs text-on-surface-variant">© 2026 جميع حقوق الطبع محفوظة | {{ academy.name }}</p>
+        </div>
+    </div>
+
+</body>
+</html>

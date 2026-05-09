@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}التقارير والإحصائيات{% endblock %}
+{% block page_title %}التقارير التحليلية{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'vendor/chart.js/chart.umd.min.js' %}"></script>
+
+{{ chart_labels|json_script:"chart-labels" }}
+{{ revenue_data|json_script:"revenue-data" }}
+{{ expense_data|json_script:"expense-data" }}
+{{ groups_data|json_script:"groups-data" }}
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const labels = JSON.parse(document.getElementById('chart-labels').textContent);
+        const revenueData = JSON.parse(document.getElementById('revenue-data').textContent);
+        const expenseData = JSON.parse(document.getElementById('expense-data').textContent);
+        const groupsData = JSON.parse(document.getElementById('groups-data').textContent);
+
+        // Financial Chart
+        const ctxFinance = document.getElementById('financeChart').getContext('2d');
+        new Chart(ctxFinance, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'الإيرادات',
+                    data: revenueData,
+                    borderColor: '#6a1cf6',
+                    backgroundColor: 'rgba(106, 28, 246, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: 'المصروفات',
+                    data: expenseData,
+                    borderColor: '#b41340',
+                    backgroundColor: 'rgba(180, 19, 64, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom', labels: { font: { family: 'Cairo' } } } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+
+        // Groups Chart
+        const ctxGroups = document.getElementById('groupsChart').getContext('2d');
+        new Chart(ctxGroups, {
+            type: 'doughnut',
+            data: {
+                labels: groupsData.map(g => g.name),
+                datasets: [{
+                    data: groupsData.map(g => g.count),
+                    backgroundColor: ['#6a1cf6', '#ac8eff', '#d8caff', '#5819db', '#9d365d']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+    });
+</script>
+{% endblock %}
+
+{% block content %}
+
+<div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
+    <div>
+        <h2 class="text-3xl font-headline font-black text-on-surface mb-2">التقارير والإحصائيات</h2>
+        <p class="text-on-surface-variant font-medium">نظرة شاملة على أداء الأكاديمية والبيانات المالية</p>
+    </div>
+    <button onclick="window.print()" class="btn-primary no-print">
+        <span class="material-symbols-outlined">print</span>
+        <span>تصدير تقرير</span>
+    </button>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    
+    <!-- Financial Trends -->
+    <div class="card-section">
+        <h3 class="text-xl font-headline font-bold mb-8">تحليل الإيرادات والمصروفات</h3>
+        <div class="h-[400px]">
+            <canvas id="financeChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Group Distribution -->
+    <div class="card-section">
+        <h3 class="text-xl font-headline font-bold mb-8">توزيع اللاعبين حسب المجموعات</h3>
+        <div class="h-[400px]">
+            <canvas id="groupsChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Summary Tables -->
+    <div class="lg:col-span-2 card-section">
+        <h3 class="text-xl font-headline font-bold mb-8">مخلص الأداء العام</h3>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="p-6 rounded-2xl bg-surface-container-low text-center">
+                <p class="text-xs text-on-surface-variant font-bold mb-2">أعلى مجموعة حضوراً</p>
+                <p class="text-xl font-black text-primary">{{ top_attendance_group }}</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-surface-container-low text-center">
+                <p class="text-xs text-on-surface-variant font-bold mb-2">متوسط التحصيل المالي</p>
+                <p class="text-xl font-black text-success">{{ collection_rate }}%</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-surface-container-low text-center">
+                <p class="text-xs text-on-surface-variant font-bold mb-2">لاعبين جدد (هذا الشهر)</p>
+                <p class="text-xl font-black text-on-surface">{{ new_players_count }}</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-surface-container-low text-center">
+                <p class="text-xs text-on-surface-variant font-bold mb-2">تغير الإيراد الشهري</p>
+                <p class="text-xl font-black text-primary">{% if revenue_growth > 0 %}+{% endif %}{{ revenue_growth }}%</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

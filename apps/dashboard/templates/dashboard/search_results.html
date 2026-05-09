@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}نتائج البحث{% endblock %}
+{% block page_title %}نتائج البحث عن: {{ query }}{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+    <div class="card-section">
+        <h3 class="text-xl font-headline font-bold mb-6">اللاعبين ({{ players.count }})</h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-right">
+                <thead>
+                    <tr class="text-on-surface-variant text-sm border-b border-outline-variant/10">
+                        <th class="pb-4 font-bold">الاسم</th>
+                        <th class="pb-4 font-bold">المجموعة</th>
+                        <th class="pb-4 font-bold">رقم الهاتف</th>
+                        <th class="pb-4 font-bold text-center">الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for player in players %}
+                    <tr class="border-b border-outline-variant/5 last:border-0 hover:bg-surface-container-low transition-colors">
+                        <td class="py-4 font-bold">{{ player.full_name }}</td>
+                        <td class="py-4 text-on-surface-variant text-sm">{{ player.group.name|default:"-" }}</td>
+                        <td class="py-4 text-sm" dir="ltr">{{ player.phone }}</td>
+                        <td class="py-4 text-center">
+                            <a href="{% url 'players:profile' player.id %}" class="text-primary hover:text-primary-dim">
+                                <span class="material-symbols-outlined">visibility</span>
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="py-8 text-center text-on-surface-variant">لم يتم العثور على لاعبين بهذا الاسم</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card-section">
+        <h3 class="text-xl font-headline font-bold mb-6">المجموعات ({{ groups.count }})</h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-right">
+                <thead>
+                    <tr class="text-on-surface-variant text-sm border-b border-outline-variant/10">
+                        <th class="pb-4 font-bold">اسم المجموعة</th>
+                        <th class="pb-4 font-bold">المدرب</th>
+                        <th class="pb-4 font-bold text-center">الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for group in groups %}
+                    <tr class="border-b border-outline-variant/5 last:border-0 hover:bg-surface-container-low transition-colors">
+                        <td class="py-4 font-bold">{{ group.name }}</td>
+                        <td class="py-4 text-on-surface-variant text-sm">{{ group.coach }}</td>
+                        <td class="py-4 text-center">
+                            <a href="{% url 'groups:detail' group.id %}" class="text-primary hover:text-primary-dim">
+                                <span class="material-symbols-outlined">visibility</span>
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="3" class="py-8 text-center text-on-surface-variant">لم يتم العثور على مجموعات بهذا الاسم</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

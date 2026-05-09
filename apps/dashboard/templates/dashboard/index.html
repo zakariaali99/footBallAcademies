@@ -1,0 +1,271 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %}الرئيسية{% endblock %}
+{% block page_title %}Overview{% endblock %}
+
+{% block content %}
+
+<div>
+    <div class="mb-8">
+        <h2 class="text-3xl font-headline font-bold text-on-surface tracking-tight">نظرة عامة</h2>
+        <p class="text-on-surface-variant font-body mt-1">إليك ما يحدث اليوم في الأكاديمية.</p>
+    </div>
+
+    <!-- Bento Grid: Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        
+        <!-- Stat Card 1 -->
+        <div class="bg-surface-container-lowest rounded-[1.5rem] p-6 shadow-[0_4px_24px_rgba(0,0,0,0.02)] border border-outline-variant/10 relative overflow-hidden group hover:border-primary/20 transition-colors">
+            <div class="absolute -end-6 -top-6 w-24 h-24 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-colors"></div>
+            <div class="flex justify-between items-start mb-4">
+                <div class="p-2 bg-surface-container-low rounded-lg text-primary">
+                    <span class="material-symbols-outlined">groups</span>
+                </div>
+                <span class="text-xs font-semibold text-primary bg-primary-container/30 px-2 py-1 rounded-full">+جدد</span>
+            </div>
+            <div>
+                <p class="text-sm font-label text-on-surface-variant uppercase tracking-widest mb-1">إجمالي اللاعبين</p>
+                <h3 class="text-4xl font-headline font-extrabold text-on-surface tracking-tight">{{ stats.players_count }}</h3>
+            </div>
+        </div>
+
+        <!-- Stat Card 2 -->
+        <div class="bg-surface-container-lowest rounded-[1.5rem] p-6 shadow-[0_4px_24px_rgba(0,0,0,0.02)] border border-outline-variant/10 relative overflow-hidden group hover:border-primary/20 transition-colors">
+            <div class="absolute -end-6 -top-6 w-24 h-24 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-colors"></div>
+            <div class="flex justify-between items-start mb-4">
+                <div class="p-2 bg-surface-container-low rounded-lg text-success">
+                    <span class="material-symbols-outlined">how_to_reg</span>
+                </div>
+                <span class="text-xs font-semibold text-outline px-2 py-1 rounded-full bg-surface-container-low">اليوم</span>
+            </div>
+            <div>
+                <p class="text-sm font-label text-on-surface-variant uppercase tracking-widest mb-1">حضور اليوم</p>
+                <h3 class="text-4xl font-headline font-extrabold text-on-surface tracking-tight">{{ stats.today_attendance }}</h3>
+            </div>
+        </div>
+
+        <!-- Stat Card 3 (Alert) -->
+        <div class="bg-surface-container-lowest rounded-[1.5rem] p-6 shadow-[0_4px_24px_rgba(0,0,0,0.02)] border border-error/20 relative overflow-hidden group">
+            <div class="absolute -end-6 -top-6 w-24 h-24 bg-error/5 rounded-full blur-2xl group-hover:bg-error/10 transition-colors"></div>
+            <div class="flex justify-between items-start mb-4">
+                <div class="p-2 bg-error-container/20 rounded-lg text-error">
+                    <span class="material-symbols-outlined">warning</span>
+                </div>
+            </div>
+            <div>
+                <p class="text-sm font-label text-error uppercase tracking-widest mb-1">متأخرين في الدفع</p>
+                <h3 class="text-4xl font-headline font-extrabold text-error tracking-tight">{{ alerts|length }}</h3>
+            </div>
+        </div>
+
+        <!-- Stat Card 4 (Financials) -->
+        {% if user.role == 'admin' or user.role == 'accountant' %}
+        <div class="bg-gradient-to-br from-primary to-primary-dim rounded-[1.5rem] p-6 shadow-lg shadow-primary/20 relative overflow-hidden text-on-primary">
+            <div class="absolute -end-4 -bottom-4 opacity-10">
+                <span class="material-symbols-outlined text-9xl">payments</span>
+            </div>
+            <div class="flex justify-between items-start mb-4 relative z-10">
+                <div class="p-2 bg-white/20 rounded-lg text-white backdrop-blur-sm">
+                    <span class="material-symbols-outlined">account_balance_wallet</span>
+                </div>
+            </div>
+            <div class="relative z-10 mt-auto pt-4">
+                <p class="text-sm font-label text-primary-fixed uppercase tracking-widest mb-1 opacity-90">إيرادات الشهر</p>
+                <h3 class="text-3xl font-headline font-extrabold tracking-tight" dir="ltr">{{ stats.monthly_revenue|floatformat:2|intcomma }} <span class="text-lg">{{ academy.currency_symbol }}</span></h3>
+            </div>
+        </div>
+        {% else %}
+        <!-- Alternative card for coaches -->
+        <div class="bg-surface-container-lowest rounded-[1.5rem] p-6 shadow-[0_4px_24px_rgba(0,0,0,0.02)] border border-outline-variant/10 relative overflow-hidden group hover:border-primary/20 transition-colors">
+            <div class="absolute -end-6 -top-6 w-24 h-24 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-colors"></div>
+            <div class="flex justify-between items-start mb-4">
+                <div class="p-2 bg-surface-container-low rounded-lg text-primary">
+                    <span class="material-symbols-outlined">layers</span>
+                </div>
+            </div>
+            <div>
+                <p class="text-sm font-label text-on-surface-variant uppercase tracking-widest mb-1">إجمالي المجموعات</p>
+                <h3 class="text-4xl font-headline font-extrabold text-on-surface tracking-tight">{{ stats.groups_count }}</h3>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Complex Layout Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        
+        <!-- Chart Section -->
+        <div class="lg:col-span-2 bg-surface-container-lowest rounded-[1.5rem] p-6 shadow-[0_4px_24px_rgba(0,0,0,0.02)] border border-outline-variant/10">
+            {% if user.role == 'admin' or user.role == 'accountant' %}
+            <div class="flex items-center justify-between mb-8">
+                <h3 class="text-xl font-headline font-bold">أداء الأكاديمية (آخر 6 أشهر)</h3>
+                <div class="flex gap-4">
+                    <span class="flex items-center gap-1 text-xs font-bold text-primary"><span class="w-3 h-3 rounded-full bg-primary"></span> إيرادات</span>
+                    <span class="flex items-center gap-1 text-xs font-bold text-error"><span class="w-3 h-3 rounded-full bg-error"></span> مصروفات</span>
+                </div>
+            </div>
+            <div class="h-[300px] w-full">
+                <canvas id="dashboardChart"></canvas>
+            </div>
+            {% else %}
+            <div class="flex flex-col items-center justify-center h-full py-12 text-center">
+                <div class="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-4">
+                    <span class="material-symbols-outlined text-4xl">sports_soccer</span>
+                </div>
+                <h3 class="text-xl font-headline font-bold text-on-surface">أهلاً بك كمدرب!</h3>
+                <p class="text-on-surface-variant max-w-sm mt-2">يمكنك البدء بتسجيل الحضور أو برمجة حصة تدريبية جديدة من خلال الروابط السريعة بالأسفل.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Alerts Section -->
+        <div class="bg-surface-container-lowest rounded-[1.5rem] p-6 shadow-[0_4px_24px_rgba(0,0,0,0.02)] border border-outline-variant/10 flex flex-col">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-lg font-headline font-bold text-on-surface">إجراءات مطلوبة</h3>
+                <div class="w-8 h-8 rounded-full bg-error-container/20 flex items-center justify-center text-error">
+                    <span class="material-symbols-outlined text-sm">notifications_active</span>
+                </div>
+            </div>
+            
+            <div class="flex-1 space-y-4">
+                {% for player in alerts %}
+                <div class="p-4 rounded-xl border border-error/10 bg-error/5 flex gap-3 items-start">
+                    <span class="material-symbols-outlined text-error mt-0.5" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+                    <div>
+                        <p class="text-sm font-headline font-semibold text-on-surface">{{ player.full_name }}</p>
+                        <p class="text-xs text-on-surface-variant mt-1">لم يقم بدفع اشتراك هذا الشهر.</p>
+                        <a href="{% url 'finance:add_payment' %}?player={{ player.id }}" class="mt-2 inline-block text-xs font-semibold text-error hover:underline">سداد الاشتراك</a>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="p-8 text-center text-on-surface-variant">
+                    <span class="material-symbols-outlined text-4xl opacity-20 mb-2">task_alt</span>
+                    <p class="text-sm font-bold">لا توجد ديون حالياً</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Section -->
+    <div class="card-section mb-8">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-xl font-headline font-bold text-on-surface">أحدث عمليات الحضور</h3>
+            <a href="{% url 'attendance:daily' %}" class="text-sm font-semibold text-primary hover:text-primary-dim">تسجيل جديد</a>
+        </div>
+        
+        <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+                <thead>
+                    <tr class="text-on-surface-variant text-sm border-b border-outline-variant/10">
+                        <th class="pb-4 font-bold">اللاعب</th>
+                        <th class="pb-4 font-bold">المجموعة</th>
+                        <th class="pb-4 font-bold">الحالة</th>
+                        <th class="pb-4 font-bold">الوقت</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in recent_attendance %}
+                    <tr class="border-b border-outline-variant/5 last:border-0 hover:bg-surface-container-low transition-colors">
+                        <td class="py-3 font-bold text-sm">{{ record.player.full_name }}</td>
+                        <td class="py-3 text-on-surface-variant text-xs font-bold">{{ record.group.name }}</td>
+                        <td class="py-3">
+                            <span class="badge {% if record.status == 'present' %}badge-success{% else %}badge-error{% endif %}">
+                                {{ record.get_status_display }}
+                            </span>
+                        </td>
+                        <td class="py-3 text-xs text-on-surface-variant" dir="ltr">{{ record.created_at|time:"H:i" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="py-8 text-center text-on-surface-variant font-bold">لا توجد سجلات اليوم بعد</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card-section mb-8 border-t-4 border-primary">
+        <h4 class="text-sm font-label text-on-surface-variant uppercase tracking-widest mb-4">روابط سريعة</h4>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            {% if user.role == 'admin' or user.role == 'coach' %}
+            <a href="{% url 'players:create' %}" class="flex flex-col items-center justify-center p-3 rounded-lg bg-surface-container-low hover:bg-primary/5 transition-colors border border-outline-variant/5">
+                <span class="material-symbols-outlined text-primary mb-1">person_add</span>
+                <span class="text-xs font-bold text-on-surface">لاعب جديد</span>
+            </a>
+            <a href="{% url 'attendance:daily' %}" class="flex flex-col items-center justify-center p-3 rounded-lg bg-surface-container-low hover:bg-primary/5 transition-colors border border-outline-variant/5">
+                <span class="material-symbols-outlined text-primary mb-1">rule</span>
+                <span class="text-xs font-bold text-on-surface">تسجيل حضور</span>
+            </a>
+            {% endif %}
+            {% if user.role == 'admin' or user.role == 'accountant' %}
+            <a href="{% url 'finance:add_payment' %}" class="flex flex-col items-center justify-center p-3 rounded-lg bg-surface-container-low hover:bg-primary/5 transition-colors border border-outline-variant/5">
+                <span class="material-symbols-outlined text-primary mb-1">add_card</span>
+                <span class="text-xs font-bold text-on-surface">دفع اشتراك</span>
+            </a>
+            <a href="{% url 'shop:record_sale' %}" class="flex flex-col items-center justify-center p-3 rounded-lg bg-surface-container-low hover:bg-primary/5 transition-colors border border-outline-variant/5">
+                <span class="material-symbols-outlined text-primary mb-1">shopping_cart_checkout</span>
+                <span class="text-xs font-bold text-on-surface">بيع منتج</span>
+            </a>
+            {% endif %}
+        </div>
+    </div>
+
+    {{ chart_labels|json_script:"chart-labels" }}
+    {{ revenue_data|json_script:"revenue-data" }}
+    {{ expense_data|json_script:"expense-data" }}
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('dashboardChart').getContext('2d');
+            const labels = JSON.parse(document.getElementById('chart-labels').textContent);
+            const revenue = JSON.parse(document.getElementById('revenue-data').textContent);
+            const expenses = JSON.parse(document.getElementById('expense-data').textContent);
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'الإيرادات',
+                            data: revenue,
+                            borderColor: '#6a1cf6',
+                            backgroundColor: 'rgba(106, 28, 246, 0.1)',
+                            fill: true,
+                            tension: 0.4,
+                            borderWidth: 3
+                        },
+                        {
+                            label: 'المصروفات',
+                            data: expenses,
+                            borderColor: '#b41340',
+                            backgroundColor: 'rgba(180, 19, 64, 0.1)',
+                            fill: true,
+                            tension: 0.4,
+                            borderWidth: 3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { font: { family: 'Cairo' } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { family: 'Cairo' } }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+{% endblock %}

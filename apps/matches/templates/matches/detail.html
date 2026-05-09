@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}تقرير المباراة{% endblock %}
+{% block page_title %}تقرير المباراة وإحصائيات اللاعبين{% endblock %}
+
+{% block content %}
+
+<!-- Header Scoreboard -->
+<div class="card-section relative overflow-hidden mb-8 text-white {% if match.result == 'win' %}bg-success{% elif match.result == 'loss' %}bg-error{% else %}bg-warning{% endif %}">
+    <!-- Overlay for texture -->
+    <div class="absolute inset-0 bg-black/10 mix-blend-multiply"></div>
+    
+    <div class="relative flex flex-col md:flex-row items-center justify-between py-6">
+        <div class="text-center md:text-right flex-1">
+            <h2 class="text-4xl font-black mb-2">{{ academy.name }} ({{ match.group.name }})</h2>
+            <p class="text-white/80 text-sm font-bold">{% if match.status == 'finished' %}{{ match.get_result_display }}{% else %}{{ match.get_status_display }}{% endif %}</p>
+        </div>
+        
+        <div class="text-6xl font-black px-10 py-4 my-6 md:my-0 bg-white/20 backdrop-blur-md rounded-3xl tracking-widest text-shadow">
+            {{ match.our_score }} - {{ match.opponent_score }}
+        </div>
+        
+        <div class="text-center md:text-left flex-1">
+            <h2 class="text-4xl font-black mb-2">{{ match.opponent }}</h2>
+            <p class="text-white/80 text-sm font-bold flex flex-col md:items-end gap-1">
+                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">calendar_month</span> {{ match.date|date:"Y/m/d" }}</span>
+                {% if match.time %}<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> {{ match.time|time:"H:i" }}</span>{% endif %}
+                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> {{ match.location|default:"غير محدد" }}</span>
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    
+    <!-- Player Stats Entry -->
+    <div class="lg:col-span-1 space-y-6">
+        <div class="card-section">
+            <h3 class="text-lg font-headline font-bold mb-4">إضافة إحصائية لاعب</h3>
+            {% if available_players %}
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+                <div class="form-group mb-0">
+                    <label class="form-label text-xs">اسم اللاعب</label>
+                    <select name="player" class="form-input" required>
+                        <option value="">اختر لاعباً لتقييمه...</option>
+                        {% for p in available_players %}
+                        <option value="{{ p.pk }}">{{ p.full_name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="form-group mb-0">
+                        <label class="form-label text-xs">الأهداف</label>
+                        <input type="number" name="goals" value="0" min="0" class="form-input">
+                    </div>
+                    <div class="form-group mb-0">
+                        <label class="form-label text-xs">صناعة الأهداف</label>
+                        <input type="number" name="assists" value="0" min="0" class="form-input">
+                    </div>
+                </div>
+                
+                <div class="form-group mb-0">
+                    <label class="inline-flex items-center gap-3 text-sm font-bold text-on-surface-variant">
+                        <input type="checkbox" name="played" checked class="rounded border-outline-variant/30 text-primary focus:ring-primary">
+                        <span>شارك في المباراة</span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn-primary w-full mt-2">حفظ الإحصائية</button>
+            </form>
+            {% else %}
+            <div class="py-10 text-center text-on-surface-variant bg-surface-container-low rounded-xl">
+                <span class="material-symbols-outlined mb-2 text-3xl opacity-50">done_all</span>
+                <p class="text-sm font-bold">تم تقييم جميع لاعبي المجموعة</p>
+            </div>
+            {% endif %}
+        </div>
+        
+        {% if match.notes %}
+        <div class="card-section bg-primary-container/10 border border-primary/20">
+            <h3 class="text-lg font-headline font-bold text-primary mb-3">ملاحظات المدرب</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">{{ match.notes }}</p>
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- Players Stats Table -->
+    <div class="lg:col-span-2 card-section">
+        <h3 class="text-xl font-headline font-bold mb-6">إحصائيات اللاعبين في المباراة</h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-right text-sm">
+                <thead>
+                    <tr class="text-xs text-on-surface-variant border-b border-outline-variant/10">
+                        <th class="pb-3">اللاعب</th>
+                        <th class="pb-3 text-center">أهداف</th>
+                        <th class="pb-3 text-center">صناعة أهداف</th>
+                        <th class="pb-3 text-center">المشاركة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for stat in stats %}
+                    <tr class="border-b border-outline-variant/5 last:border-0 hover:bg-surface-container-low transition-colors">
+                        <td class="py-4 font-bold">{{ stat.player.full_name }}</td>
+                        <td class="py-4 text-center font-black text-primary">{{ stat.goals }}</td>
+                        <td class="py-4 text-center font-bold text-on-surface-variant">{{ stat.assists }}</td>
+                        <td class="py-4 text-center font-bold {% if stat.played %}text-success{% else %}text-error{% endif %}">{% if stat.played %}شارك{% else %}لم يشارك{% endif %}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="py-12 text-center text-on-surface-variant">لم يتم تسجيل إحصائيات للمباراة بعد</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+</div>
+
+{% endblock %}

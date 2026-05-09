@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}تسجيل الحضور{% endblock %}
+{% block page_title %}تسجيل الحضور اليومي{% endblock %}
+
+{% block content %}
+
+<div class="space-y-8">
+    <!-- Group Selection -->
+    <div class="card-section">
+        <form method="get" class="flex flex-wrap items-end gap-6">
+            <div class="form-group mb-0">
+                <label class="form-label">اختر المجموعة</label>
+                <select name="group" class="form-input min-w-[250px]" onchange="this.form.submit()">
+                    <option value="">--- اختر مجموعة ---</option>
+                    {% for g in groups %}
+                    <option value="{{ g.pk }}" {% if selected_group.pk == g.pk %}selected{% endif %}>{{ g.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="text-on-surface-variant text-sm font-bold flex items-center gap-2 pb-3">
+                <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+                <span>تاريخ اليوم: {{ today|date:"d M Y" }}</span>
+            </div>
+        </form>
+    </div>
+
+    {% if selected_group %}
+    <div class="card-section">
+        <div class="flex items-center justify-between mb-8">
+            <h3 class="text-xl font-headline font-bold">حضور مجموعة {{ selected_group.name }}</h3>
+            <div class="flex gap-4">
+                <button type="button" onclick="selectAll(true)" class="text-sm font-bold text-primary flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[18px]">done_all</span> تحديد الكل
+                </button>
+                <button type="button" onclick="selectAll(false)" class="text-sm font-bold text-error flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[18px]">close</span> إلغاء الكل
+                </button>
+            </div>
+        </div>
+
+        <form method="post" id="attendanceForm">
+            {% csrf_token %}
+            <input type="hidden" name="group_id" value="{{ selected_group.pk }}">
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-right">
+                    <thead>
+                        <tr class="text-on-surface-variant text-sm border-b border-outline-variant/10">
+                            <th class="pb-4 font-bold">اللاعب</th>
+                            <th class="pb-4 font-bold">الحالة</th>
+                            <th class="pb-4 font-bold">ملاحظات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for player in players %}
+                        <input type="hidden" name="all_players" value="{{ player.pk }}">
+                        <tr class="border-b border-outline-variant/5 last:border-0 hover:bg-surface-container-low transition-colors">
+                            <td class="py-4 font-bold text-on-surface">{{ player.full_name }}</td>
+                            <td class="py-4">
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" name="attendance" value="{{ player.pk }}" class="sr-only peer" checked>
+                                    <div class="w-14 h-7 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:-translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary"></div>
+                                    <span class="mr-3 text-sm font-medium text-on-surface-variant peer-checked:text-primary">حاضر</span>
+                                </label>
+                            </td>
+                            <td class="py-4">
+                                <input type="text" name="notes_{{ player.pk }}" placeholder="إضافة ملاحظة..." class="bg-transparent border-none text-xs text-on-surface-variant focus:ring-0 w-full">
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="flex justify-end mt-10">
+                <button type="submit" class="btn-primary px-16 py-4">
+                    <span class="material-symbols-outlined">how_to_reg</span>
+                    <span>حفظ كشف الحضور</span>
+                </button>
+            </div>
+        </form>
+    </div>
+    {% else %}
+    <div class="card-section flex flex-col items-center justify-center py-20 text-on-surface-variant">
+        <span class="material-symbols-outlined text-6xl mb-4 opacity-20">search_check</span>
+        <p class="font-headline font-bold text-lg">يرجى اختيار مجموعة لعرض قائمة اللاعبين</p>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function selectAll(val) {
+    document.querySelectorAll('input[name="attendance"]').forEach(el => {
+        el.checked = val;
+    });
+}
+</script>
+
+{% endblock %}

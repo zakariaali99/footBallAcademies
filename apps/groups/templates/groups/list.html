@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}المجموعات{% endblock %}
+{% block page_title %}إدارة المجموعات{% endblock %}
+
+{% block content %}
+
+<div class="flex justify-between items-center mb-10">
+    <div class="flex items-center gap-4">
+        <h3 class="text-on-surface-variant font-bold">إجمالي المجموعات: {{ groups|length }}</h3>
+    </div>
+    <a href="{% url 'groups:create' %}" class="btn-primary">
+        <span class="material-symbols-outlined">add_circle</span>
+        <span>إضافة مجموعة جديدة</span>
+    </a>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {% for group in groups %}
+    <div class="card-section hover:shadow-elevated transition-all border-r-4 border-primary">
+        <div class="flex justify-between items-start mb-6">
+            <div>
+                <h4 class="text-2xl font-headline font-black text-on-surface mb-1">{{ group.name }}</h4>
+                <p class="text-xs text-on-surface-variant font-bold">الفئة العمرية: {{ group.age_from }} - {{ group.age_to }} سنة</p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-primary-container/20 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[32px]">diversity_3</span>
+            </div>
+        </div>
+        
+        <div class="space-y-4 mb-8">
+            <div class="flex items-center justify-between text-sm">
+                <span class="text-on-surface-variant">عدد اللاعبين:</span>
+                <span class="font-black text-primary">{{ group.player_count }}</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+                <span class="text-on-surface-variant">المدرب المسؤول:</span>
+                <span class="font-bold">{{ group.coach.get_full_name|default:"غير محدد" }}</span>
+            </div>
+        </div>
+        
+        <div class="flex gap-2">
+            <a href="{% url 'groups:detail' group.pk %}" class="flex-1 py-3 bg-surface-container-low text-on-surface text-center rounded-xl font-bold text-sm hover:bg-surface-container-high transition-colors">
+                عرض التفاصيل
+            </a>
+            <a href="{% url 'attendance:daily' %}?group={{ group.pk }}" class="flex-1 py-3 bg-primary/5 text-primary text-center rounded-xl font-bold text-sm hover:bg-primary/10 transition-colors">
+                تحضير اللاعبين
+            </a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-span-full py-20 text-center text-on-surface-variant">
+        <span class="material-symbols-outlined text-6xl opacity-20 mb-4">groups_2</span>
+        <p class="font-bold">لا توجد مجموعات مسجلة حالياً</p>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

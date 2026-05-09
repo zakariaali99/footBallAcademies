@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>تسجيل الحضور اليومي - Kinetic Elite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed": "#d8caff",
+                      "on-secondary-fixed-variant": "#591bdc",
+                      "primary-container": "#ac8eff",
+                      "on-tertiary-container": "#640332",
+                      "on-tertiary": "#ffeff1",
+                      "inverse-primary": "#9d79ff",
+                      "error-container": "#f74b6d",
+                      "surface-container-high": "#e0e3e6",
+                      "on-primary": "#f7f0ff",
+                      "tertiary-fixed-dim": "#f57ca5",
+                      "on-primary-fixed-variant": "#350088",
+                      "on-tertiary-fixed-variant": "#70103b",
+                      "secondary": "#652fe7",
+                      "primary-fixed": "#ac8eff",
+                      "tertiary-container": "#ff8db2",
+                      "inverse-surface": "#0c0f11",
+                      "surface-tint": "#6a1cf6",
+                      "tertiary-dim": "#8d2951",
+                      "tertiary": "#9d365d",
+                      "surface": "#f5f6f9",
+                      "on-primary-fixed": "#000000",
+                      "secondary-container": "#d8caff",
+                      "tertiary-fixed": "#ff8db2",
+                      "on-surface-variant": "#595c5e",
+                      "primary-fixed-dim": "#a07dff",
+                      "surface-container": "#e6e8ec",
+                      "background": "#f5f6f9",
+                      "on-background": "#2c2f31",
+                      "on-error-container": "#510017",
+                      "on-primary-container": "#2a0070",
+                      "on-surface": "#2c2f31",
+                      "surface-dim": "#d1d5d9",
+                      "surface-container-highest": "#dadde1",
+                      "on-secondary-container": "#5000d2",
+                      "error-dim": "#a70138",
+                      "on-secondary-fixed": "#3b00a0",
+                      "surface-bright": "#f5f6f9",
+                      "primary-dim": "#5d00e3",
+                      "secondary-dim": "#5819db",
+                      "secondary-fixed-dim": "#cabaff",
+                      "on-secondary": "#f7f0ff",
+                      "surface-container-low": "#eff1f4",
+                      "on-error": "#ffefef",
+                      "surface-container-lowest": "#ffffff",
+                      "error": "#b41340",
+                      "outline": "#75777a",
+                      "inverse-on-surface": "#9b9da0",
+                      "surface-variant": "#dadde1",
+                      "outline-variant": "#abadb0",
+                      "primary": "#6a1cf6",
+                      "on-tertiary-fixed": "#380019"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body": [
+                              "Inter"
+                      ],
+                      "label": [
+                              "Inter"
+                      ]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6, .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex text-right" dir="rtl">
+<!-- SideNavBar -->
+<nav class="fixed right-0 top-0 h-screen w-72 z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl bg-slate-50 dark:bg-slate-950 shadow-[4px_0_24px_rgba(0,0,0,0.02)] shadow-2xl shadow-violet-500/10 flex flex-col py-8 font-['Plus_Jakarta_Sans'] tracking-tight hidden md:flex">
+<div class="px-8 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-purple-800 flex items-center justify-center text-white font-bold shadow-lg shadow-violet-500/30">
+                    KE
+                </div>
+<div>
+<h1 class="text-2xl font-black bg-gradient-to-br from-violet-600 to-purple-800 bg-clip-text text-transparent leading-none">Kinetic Elite</h1>
+<p class="text-xs text-slate-500 mt-1">Football Academy</p>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-4 flex flex-col gap-1">
+<a class="text-slate-500 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-300 px-4 py-3 hover:scale-[1.02] transition-transform duration-200 active:scale-95 transition-all flex items-center gap-4 rounded-xl" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-300 px-4 py-3 hover:scale-[1.02] transition-transform duration-200 active:scale-95 transition-all flex items-center gap-4 rounded-xl" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-medium">Players</span>
+</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-300 px-4 py-3 hover:scale-[1.02] transition-transform duration-200 active:scale-95 transition-all flex items-center gap-4 rounded-xl" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-medium">Groups</span>
+</a>
+<a class="bg-gradient-to-r from-violet-600 to-purple-600 text-white rounded-full shadow-lg shadow-violet-500/30 px-4 py-3 hover:scale-[1.02] transition-transform duration-200 active:scale-95 transition-all flex items-center gap-4" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">how_to_reg</span>
+<span class="font-medium">Attendance</span>
+</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-300 px-4 py-3 hover:scale-[1.02] transition-transform duration-200 active:scale-95 transition-all flex items-center gap-4 rounded-xl" href="#">
+<span class="material-symbols-outlined">fitness_center</span>
+<span class="font-medium">Trainings</span>
+</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-300 px-4 py-3 hover:scale-[1.02] transition-transform duration-200 active:scale-95 transition-all flex items-center gap-4 rounded-xl" href="#">
+<span class="material-symbols-outlined">sports_soccer</span>
+<span class="font-medium">Matches</span>
+</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-300 px-4 py-3 hover:scale-[1.02] transition-transform duration-200 active:scale-95 transition-all flex items-center gap-4 rounded-xl" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-medium">Finance</span>
+</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-300 px-4 py-3 hover:scale-[1.02] transition-transform duration-200 active:scale-95 transition-all flex items-center gap-4 rounded-xl" href="#">
+<span class="material-symbols-outlined">shopping_basket</span>
+<span class="font-medium">Shop</span>
+</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-300 px-4 py-3 hover:scale-[1.02] transition-transform duration-200 active:scale-95 transition-all flex items-center gap-4 rounded-xl" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-medium">Reports</span>
+</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-300 px-4 py-3 hover:scale-[1.02] transition-transform duration-200 active:scale-95 transition-all flex items-center gap-4 rounded-xl" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</div>
+<div class="px-4 mt-auto">
+<button class="w-full bg-gradient-to-r from-primary to-primary-dim text-white rounded-full py-4 font-bold shadow-lg shadow-violet-500/25 hover:scale-[1.02] transition-transform duration-200 active:scale-95">
+                New Session
+            </button>
+</div>
+</nav>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 right-72 h-20 z-40 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-md flex justify-between items-center px-12 w-full font-['Plus_Jakarta_Sans'] font-bold tonal shift via surface_container_low no shadows, flat editorial depth hidden md:flex">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-96 focus-within:ring-2 focus-within:ring-violet-500/50 rounded-full">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-surface-container-lowest border-outline-variant/15 border-2 rounded-full py-3 pr-12 pl-4 text-sm focus:outline-none focus:border-primary transition-colors" placeholder="بحث..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-slate-400 hover:bg-violet-50 dark:hover:bg-violet-900/20 hover:scale-[1.02] transition-transform duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high border-2 border-surface-container-lowest shadow-sm">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="professional headshot of a sports academy administrator in casual athletic wear" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHP-7zwyXDzYJDj8aD1LW3THWmyp9kU0lh70haKvTh89my6-vpNtFBkvf9BDYJMw5ytQa72OhcUche8eD3ieVJ-6jbjbm2fQD8K05NgrQljldMYChh1uzm9n5ECP3o3BPWQxM3suZiKL5uxVxrs1GS1N64k8-2BEfq9aaG1GBqKnLH1ZFnIkjr7MS4ht9dBPEoSKV4hu1WTxKb4av_m2VzTQoZxI9zc-XZR-wlV5wEMXL_iB3V88EZKtMR8voNEtNGVLRFEXmOQy0"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:mr-72 pt-24 px-6 md:px-12 pb-24 w-full">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6">
+<div>
+<h1 class="font-headline text-4xl font-extrabold text-on-surface tracking-tight mb-2">تسجيل الحضور اليومي</h1>
+<p class="text-on-surface-variant font-medium">سجل حضور اللاعبين لجلسات التدريب اليومية</p>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-3 rounded-full border border-outline-variant/30 text-on-surface font-medium hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">check_circle</span>
+                    تحديد الكل حاضر
+                </button>
+<button class="px-8 py-3 rounded-full bg-gradient-to-r from-primary to-primary-dim text-white font-bold shadow-[0_8px_24px_rgba(106,28,246,0.25)] hover:shadow-[0_12px_32px_rgba(106,28,246,0.35)] hover:scale-[1.02] active:scale-95 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">save</span>
+                    حفظ الحضور
+                </button>
+</div>
+</div>
+<!-- Filters (Glassmorphism Card) -->
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl rounded-[1.5rem] p-6 mb-8 shadow-[0_8px_32px_rgba(106,28,246,0.04)] border border-outline-variant/10">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Date Picker -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider font-headline">التاريخ</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-primary">calendar_month</span>
+<input class="w-full bg-surface border border-outline-variant/20 rounded-xl py-3 pr-12 pl-4 text-on-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-medium" type="date" value="2023-10-24"/>
+</div>
+</div>
+<!-- Group Select -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider font-headline">المجموعة التدريبية</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-primary">groups</span>
+<select class="w-full bg-surface border border-outline-variant/20 rounded-xl py-3 pr-12 pl-10 text-on-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-medium appearance-none">
+<option>فريق تحت 16 سنة - النخبة</option>
+<option>فريق تحت 14 سنة - أ</option>
+<option>فريق تحت 18 سنة - المحترفين</option>
+</select>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Session Time -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider font-headline">وقت الجلسة</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-primary">schedule</span>
+<select class="w-full bg-surface border border-outline-variant/20 rounded-xl py-3 pr-12 pl-10 text-on-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-medium appearance-none">
+<option>16:00 - 18:00 (مسائي)</option>
+<option>18:30 - 20:30 (ليلي)</option>
+</select>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Players Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Player Card: Present -->
+<div class="bg-surface-container-lowest rounded-[1.5rem] p-5 shadow-[0_4px_24px_rgba(0,0,0,0.02)] border border-outline-variant/10 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+<!-- Present Indicator Bar -->
+<div class="absolute right-0 top-0 bottom-0 w-1.5 bg-green-500"></div>
+<div class="flex items-center gap-4">
+<img alt="Player" class="w-16 h-16 rounded-full object-cover border-2 border-surface shadow-sm" data-alt="portrait of a young male football player looking determined" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2QMQfrXdLRswDWhnqeZz13Cu3mxRVqsAKHHu2bLUyIkD195IMA2CBLIQOslFgVcFuJLbrrAs1-eaZ4dLKyN8skqR-0hUxfSnASwftcpQsG6Sj9Ty6O2DfyqB2Fmi4qB8w0iNbT-CrMrFqqU0-8sJ9LsAa-UV6CLVcX3daHu786KiO6ggmmtiW6YHe0rSsahDdGiTJsVZNX22L1COW24DoKA51msIWywu5iwCpFRYMEG3uIuSaJzZdOeR1Z27vLo4IenIUA-cF-Vo"/>
+<div class="flex-1">
+<h3 class="font-headline font-bold text-lg text-on-surface mb-0.5">يوسف أحمد</h3>
+<p class="text-sm text-on-surface-variant">مهاجم • #9</p>
+</div>
+<!-- Custom Toggle -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-14 h-7 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-[-100%] peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-green-500 shadow-inner"></div>
+<span class="mr-3 text-sm font-bold text-green-600">حاضر</span>
+</label>
+</div>
+</div>
+<!-- Player Card: Absent -->
+<div class="bg-surface-container-lowest rounded-[1.5rem] p-5 shadow-[0_4px_24px_rgba(0,0,0,0.02)] border border-outline-variant/10 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300 opacity-80">
+<!-- Absent Indicator Bar -->
+<div class="absolute right-0 top-0 bottom-0 w-1.5 bg-error"></div>
+<div class="flex items-center gap-4">
+<img alt="Player" class="w-16 h-16 rounded-full object-cover border-2 border-surface shadow-sm grayscale opacity-80" data-alt="portrait of a young male athlete with short hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyHgUJiR4q5xFXqQyfzkGxIx7QsgqmAZxaidqLPyZI4d2QzxKhdjwJZ3xqhsqQnGMDucqpRVZBtQuAs9f-FSgUkkHnIMexN7IPQncfHPHR1AhZk5zyIGSR8UoDGknPodIcE36MlpVKf2KYs0m6ezfRm_aVMuJTOWu4ic0vEJXp8Cy-4y7rsY-sECEim-hXsMBStSTTSONDcROEWASGWJR0Cdeo4lTQxuPRudEwX5cCbd1yG-4MOFonoPA4y4OXLtAant2dRvvQLho"/>
+<div class="flex-1">
+<h3 class="font-headline font-bold text-lg text-on-surface mb-0.5">عمر محمود</h3>
+<p class="text-sm text-on-surface-variant">خط وسط • #8</p>
+</div>
+<!-- Custom Toggle -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-14 h-7 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-[-100%] peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-green-500 shadow-inner"></div>
+<span class="mr-3 text-sm font-bold text-error">غائب</span>
+</label>
+</div>
+</div>
+<!-- Player Card: Present -->
+<div class="bg-surface-container-lowest rounded-[1.5rem] p-5 shadow-[0_4px_24px_rgba(0,0,0,0.02)] border border-outline-variant/10 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+<div class="absolute right-0 top-0 bottom-0 w-1.5 bg-green-500"></div>
+<div class="flex items-center gap-4">
+<img alt="Player" class="w-16 h-16 rounded-full object-cover border-2 border-surface shadow-sm" data-alt="portrait of a smiling young male athlete" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_vn-9Mrb4PT4Z8jD6WM9R1l69zs5QAWcN-uWoIaV9IkilMzFZXluehFdhUe11363Q-0DB_F7SgK2K9tWEhBrmVAbAIgcBuqWee_ZlG570bEZyKuXHDmlkrI70FFAMjrhQnb0Lcp6eu9_KKW_80MahUkhII8jdWm0Y1l8T19nC1ccjkzDCUXPaacvXjp6ifX6mu5uSbZft6JtKY2IIMr1c0_faDxajBd_m3nC7MhbSC5CEqa4BLMHJ_soVnxqYegZHHmzr3v-JC6g"/>
+<div class="flex-1">
+<h3 class="font-headline font-bold text-lg text-on-surface mb-0.5">طارق زياد</h3>
+<p class="text-sm text-on-surface-variant">مدافع • #4</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-14 h-7 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-[-100%] peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-green-500 shadow-inner"></div>
+<span class="mr-3 text-sm font-bold text-green-600">حاضر</span>
+</label>
+</div>
+</div>
+<!-- Player Card: Present -->
+<div class="bg-surface-container-lowest rounded-[1.5rem] p-5 shadow-[0_4px_24px_rgba(0,0,0,0.02)] border border-outline-variant/10 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+<div class="absolute right-0 top-0 bottom-0 w-1.5 bg-green-500"></div>
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-headline font-bold text-xl border-2 border-surface shadow-sm">
+                        ك.س
+                    </div>
+<div class="flex-1">
+<h3 class="font-headline font-bold text-lg text-on-surface mb-0.5">كريم سعيد</h3>
+<p class="text-sm text-on-surface-variant">حارس مرمى • #1</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-14 h-7 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-[-100%] peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-green-500 shadow-inner"></div>
+<span class="mr-3 text-sm font-bold text-green-600">حاضر</span>
+</label>
+</div>
+</div>
+<!-- Player Card: Late/Excused (Custom status example) -->
+<div class="bg-surface-container-lowest rounded-[1.5rem] p-5 shadow-[0_4px_24px_rgba(0,0,0,0.02)] border border-outline-variant/10 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+<div class="absolute right-0 top-0 bottom-0 w-1.5 bg-yellow-500"></div>
+<div class="flex items-center gap-4">
+<img alt="Player" class="w-16 h-16 rounded-full object-cover border-2 border-surface shadow-sm" data-alt="portrait of a focused young man in athletic wear" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCejNwJDVzhGILY8J5hvhOKWIX5DjfH-xB6_b4tU_h3Alt5baUDN8RPnm2I9K6vwylGHGjqhD6dndfzFIJAS8trbOKlp_M5C-E9N1ek2P_Vm0owIx_OszLVh9Fbb1pHGs6k0htrFlSZYfwDb4a-a2OP-ct2f3x9qDNYaUImP2d-rNXZ9dmEA6XXtgoS72-u2-wqoViMzusaU8XEFJkWopDr2G7UWefXMA4lNQZPwsh-fpIcNjOTGEaC0Z6CzD6I2_IiiUntPGnBHHU"/>
+<div class="flex-1">
+<h3 class="font-headline font-bold text-lg text-on-surface mb-0.5">سامي حسن</h3>
+<p class="text-sm text-on-surface-variant">جناح • #11</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-14 h-7 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-[-100%] peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-yellow-500 shadow-inner"></div>
+<span class="mr-3 text-sm font-bold text-yellow-600">متأخر</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Summary Bar (Sticky Bottom) -->
+<div class="fixed bottom-6 left-6 right-6 md:right-[19.5rem] bg-surface-container-lowest/90 backdrop-blur-xl rounded-2xl p-4 shadow-[0_20px_40px_rgba(106,28,246,0.1)] border border-outline-variant/10 flex justify-between items-center z-30">
+<div class="flex gap-6 items-center">
+<div class="flex flex-col">
+<span class="text-xs text-on-surface-variant font-bold uppercase tracking-wider">الإجمالي</span>
+<span class="font-headline font-extrabold text-xl text-on-surface">24</span>
+</div>
+<div class="h-8 w-px bg-outline-variant/20"></div>
+<div class="flex flex-col">
+<span class="text-xs text-green-600 font-bold uppercase tracking-wider">حاضر</span>
+<span class="font-headline font-extrabold text-xl text-green-600">20</span>
+</div>
+<div class="h-8 w-px bg-outline-variant/20"></div>
+<div class="flex flex-col">
+<span class="text-xs text-error font-bold uppercase tracking-wider">غائب</span>
+<span class="font-headline font-extrabold text-xl text-error">4</span>
+</div>
+</div>
+<button class="hidden md:flex px-8 py-3 rounded-full bg-gradient-to-r from-primary to-primary-dim text-white font-bold shadow-[0_8px_24px_rgba(106,28,246,0.25)] hover:shadow-[0_12px_32px_rgba(106,28,246,0.35)] hover:scale-[1.02] active:scale-95 transition-all items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">save</span>
+                تأكيد وحفظ
+            </button>
+</div>
+</main>
+</body></html>

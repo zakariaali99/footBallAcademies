@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kinetic Elite - Training Schedule</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#d1d5d9",
+                        "surface-container-highest": "#dadde1",
+                        "on-secondary-container": "#5000d2",
+                        "surface-bright": "#f5f6f9",
+                        "on-secondary-fixed": "#3b00a0",
+                        "error-dim": "#a70138",
+                        "on-surface": "#2c2f31",
+                        "on-primary-container": "#2a0070",
+                        "primary": "#6a1cf6",
+                        "on-tertiary-fixed": "#380019",
+                        "outline-variant": "#abadb0",
+                        "surface-variant": "#dadde1",
+                        "surface-container-low": "#eff1f4",
+                        "on-error": "#ffefef",
+                        "outline": "#75777a",
+                        "inverse-on-surface": "#9b9da0",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#b41340",
+                        "secondary-fixed-dim": "#cabaff",
+                        "on-secondary": "#f7f0ff",
+                        "primary-dim": "#5d00e3",
+                        "secondary-dim": "#5819db",
+                        "on-tertiary-fixed-variant": "#70103b",
+                        "on-primary": "#f7f0ff",
+                        "surface-container-high": "#e0e3e6",
+                        "error-container": "#f74b6d",
+                        "tertiary-fixed-dim": "#f57ca5",
+                        "on-primary-fixed-variant": "#350088",
+                        "primary-container": "#ac8eff",
+                        "on-tertiary-container": "#640332",
+                        "secondary-fixed": "#d8caff",
+                        "on-secondary-fixed-variant": "#591bdc",
+                        "inverse-primary": "#9d79ff",
+                        "on-tertiary": "#ffeff1",
+                        "surface-container": "#e6e8ec",
+                        "on-error-container": "#510017",
+                        "on-background": "#2c2f31",
+                        "background": "#f5f6f9",
+                        "secondary-container": "#d8caff",
+                        "on-primary-fixed": "#000000",
+                        "primary-fixed-dim": "#a07dff",
+                        "tertiary-fixed": "#ff8db2",
+                        "on-surface-variant": "#595c5e",
+                        "surface-tint": "#6a1cf6",
+                        "inverse-surface": "#0c0f11",
+                        "surface": "#f5f6f9",
+                        "tertiary-dim": "#8d2951",
+                        "tertiary": "#9d365d",
+                        "secondary": "#652fe7",
+                        "tertiary-container": "#ff8db2",
+                        "primary-fixed": "#ac8eff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body h-screen w-full overflow-hidden flex">
+<!-- SideNavBar (Left aligned due to strict JSON classes, regardless of RTL) -->
+<nav class="bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-xl text-violet-600 dark:text-violet-400 font-['Plus_Jakarta_Sans'] text-sm font-semibold tracking-wide h-screen w-64 fixed left-0 top-0 z-40 bg-slate-100 dark:bg-slate-800/50 flat no-shadows flex flex-col h-full py-8 px-4" dir="ltr">
+<div class="flex items-center gap-3 mb-10 px-4">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary-dim flex items-center justify-center text-white shadow-[0_0_15px_rgba(172,142,255,0.3)]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sports_soccer</span>
+</div>
+<div>
+<h1 class="text-xl font-bold text-violet-700 dark:text-violet-300">Kinetic Elite</h1>
+<p class="text-xs text-slate-500">Pro Management</p>
+</div>
+</div>
+<button class="w-full bg-gradient-to-r from-primary to-primary-dim text-white rounded-full py-3 px-4 mb-8 flex items-center justify-center gap-2 hover:scale-95 transition-transform shadow-[0_8px_16px_-4px_rgba(106,28,246,0.3)]">
+<span class="material-symbols-outlined">add</span>
+            New Session
+        </button>
+<ul class="flex-1 flex flex-col gap-2">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Overview
+                </a>
+</li>
+<li>
+<!-- Active Tab: Training -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-violet-100/50 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300 border-r-4 border-violet-600 shadow-[0_0_15px_rgba(172,142,255,0.3)]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+                    Training
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">sports_soccer</span>
+                    Matches
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">groups</span>
+                    Roster
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">assessment</span>
+                    Reports
+                </a>
+</li>
+</ul>
+<ul class="flex flex-col gap-2 mt-auto border-t border-slate-200/50 pt-4">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">help</span>
+                    Support
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+                    Logout
+                </a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Area (Margin left to accommodate fixed left sidebar) -->
+<main class="flex-1 ml-64 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar (RTL context, but English strings as per JSON strictness) -->
+<header class="bg-white/70 dark:bg-slate-950/70 backdrop-blur-md text-violet-600 dark:text-violet-400 font-['Plus_Jakarta_Sans'] tracking-tight docked full-width top-0 z-50 no-border tonal-shift shadow-[0_32px_48px_-4px_rgba(106,28,246,0.08)] flex justify-between items-center w-full px-8 h-20 sticky">
+<div class="text-2xl font-black text-violet-700 dark:text-violet-300 italic scale-98 active:opacity-80 transition-all" dir="ltr">
+                Kinetic Academy
+            </div>
+<!-- Navigation Links (Inactive as SideNav is primary here) -->
+<nav class="hidden md:flex gap-8" dir="ltr">
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-violet-500 dark:hover:text-violet-300 transition-colors" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-violet-500 dark:hover:text-violet-300 transition-colors" href="#">Athletes</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-violet-500 dark:hover:text-violet-300 transition-colors" href="#">Analytics</a>
+</nav>
+<div class="flex items-center gap-6" dir="ltr">
+<div class="relative max-w-xs w-full hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-slate-100/50 border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/50 outline-none transition-all" placeholder="Search..." type="text"/>
+</div>
+<button class="text-slate-500 hover:text-violet-500 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-slate-500 hover:text-violet-500 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="Coach Profile" class="w-10 h-10 rounded-full border-2 border-white shadow-sm object-cover" data-alt="Close up portrait of a professional sports coach in modern athletic gear, clean background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVxZHZBnyxqh3Yw6mmaTixLpRacogU4dLLpBfTFI3vJQAyPHiGZAjbP2_4cmlemD6cdsufPzrxWwTUj32K5iZZMjwcm9I52a0TDSdKuXVfgrg_6iUnDW6IZmee4iUZUyLEDlc_xTMkXptrPqumDZGOczHxvMReGP2N4fzXN2xAJW51B_LDSEbpP_eKEeeTw3S0AdVXgAsKNoWKAyIfToI5OhGULK9V2NfIw_3opF-YSp817nTYyMp8RTjbd4bI8xk1eJKTb53RL6g"/>
+</div>
+</header>
+<!-- Canvas (Arabic Content) -->
+<div class="flex-1 overflow-y-auto p-8 bg-surface-bright">
+<div class="max-w-7xl mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6">
+<div>
+<h2 class="font-headline text-3xl font-bold text-on-surface tracking-tight mb-2">جدول التدريب</h2>
+<p class="text-on-surface-variant text-sm">إدارة وتنسيق الجلسات التدريبية للأكاديمية.</p>
+</div>
+<div class="flex items-center gap-4">
+<!-- View Toggle -->
+<div class="flex bg-surface-container-high rounded-full p-1 shadow-sm">
+<button class="px-6 py-2 rounded-full bg-surface-container-lowest text-primary shadow-sm text-sm font-medium transition-all">أسبوعي</button>
+<button class="px-6 py-2 rounded-full text-on-surface-variant hover:text-primary text-sm font-medium transition-all">شهري</button>
+</div>
+<!-- CTA -->
+<button class="bg-gradient-to-r from-primary to-primary-dim text-white rounded-full py-2.5 px-6 font-medium text-sm flex items-center gap-2 hover:scale-[0.98] transition-transform shadow-[0_12px_24px_-4px_rgba(106,28,246,0.25)]">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+                            إضافة جلسة تدريب
+                        </button>
+</div>
+</div>
+<!-- Date Navigator (Minimalist) -->
+<div class="flex items-center justify-between bg-surface-container-lowest rounded-2xl p-4 mb-8 shadow-[0_4px_20px_-4px_rgba(106,28,246,0.03)]">
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-low text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<div class="flex gap-8">
+<div class="text-center flex flex-col items-center cursor-pointer group">
+<span class="text-xs text-on-surface-variant mb-1 group-hover:text-primary transition-colors">الأحد</span>
+<span class="w-8 h-8 flex items-center justify-center rounded-full text-on-surface font-semibold group-hover:bg-primary-container group-hover:text-primary transition-colors">١٢</span>
+</div>
+<div class="text-center flex flex-col items-center cursor-pointer group">
+<span class="text-xs text-primary font-medium mb-1">الإثنين</span>
+<span class="w-8 h-8 flex items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary-dim text-white font-semibold shadow-md">١٣</span>
+</div>
+<div class="text-center flex flex-col items-center cursor-pointer group">
+<span class="text-xs text-on-surface-variant mb-1 group-hover:text-primary transition-colors">الثلاثاء</span>
+<span class="w-8 h-8 flex items-center justify-center rounded-full text-on-surface font-semibold group-hover:bg-primary-container group-hover:text-primary transition-colors">١٤</span>
+</div>
+<div class="text-center flex flex-col items-center cursor-pointer group">
+<span class="text-xs text-on-surface-variant mb-1 group-hover:text-primary transition-colors">الأربعاء</span>
+<span class="w-8 h-8 flex items-center justify-center rounded-full text-on-surface font-semibold group-hover:bg-primary-container group-hover:text-primary transition-colors">١٥</span>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-low text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+</div>
+<!-- Schedule Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Session Card 1 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 relative overflow-hidden group shadow-[0_8px_30px_-4px_rgba(106,28,246,0.04)] hover:shadow-[0_16px_40px_-4px_rgba(106,28,246,0.08)] transition-all duration-300">
+<div class="absolute top-0 right-0 w-2 h-full bg-primary"></div>
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="inline-block px-3 py-1 rounded-full bg-primary-container text-primary text-xs font-bold tracking-wider mb-2">فئة تحت ١٣ سنة</span>
+<h3 class="font-headline text-lg font-bold text-on-surface">تكتيكات هجومية</h3>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">sports_soccer</span>
+</div>
+</div>
+<div class="space-y-3 mb-6">
+<div class="flex items-center gap-3 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span>٤:٠٠ مساءً - ٥:٣٠ مساءً</span>
+</div>
+<div class="flex items-center gap-3 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span>الملعب أ (العشب الصناعي)</span>
+</div>
+<div class="flex items-center gap-3 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">sports</span>
+<span>المدرب: أحمد طارق</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-surface-container-low/50">
+<div class="flex -space-x-2 rtl:space-x-reverse">
+<img alt="Athlete" class="w-8 h-8 rounded-full border-2 border-white" data-alt="Young athlete profile picture, neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT8499sqpxNRhJ6hyBiGu2NvkW74nBaBgvs_el9Kug5q3NQ7YTWznFG6rtwpMRqfrV3D_NRwWOhbUqfWCZAuqH7dIEkMrYMbELrz4onT30ayju-dsbBehlEDmP9p8bEYPbtGcxf96deQUSsBNOvTcfDYUWRS9ygJkiLkPlzjua6XcoCMEe-57Hw8gt8Hnq-snltLrEB5gBCQqdfzXgP9T50MM59NMQzSeVDi6QlFe8IF-ngDaLoXnKPFtHd4_3rC2WmPv6jbjPwnA"/>
+<img alt="Athlete" class="w-8 h-8 rounded-full border-2 border-white" data-alt="Young athlete profile picture, neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrU3jRFTrnG9kewN-qffS3ABV2qEUbEma4olLeeyiVyMAuqX9FIcQ8RBCNTFHM8ya5Z3ipnUJBagQAUUpbaPG-AzS3NLVqS8qDuK1pTPdYa4GJaYw4om-Tnmcmw4-7MKKovbH64e7FOSbVkB3jTM9JLPykEmwqpVyNti32mMyA9bGuswqXnAo2UlIlZX0iNLA-kzG4LTMmk8_BkrA1TTV2mnql4IwPDC11ruEAbIiD-M3rEYKiIH2N6UgbZS9q-ZL1WZdc1TG7qOQ"/>
+<img alt="Athlete" class="w-8 h-8 rounded-full border-2 border-white" data-alt="Young athlete profile picture, neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmxgJRBa7BtNmfu3qsELvzCZxGt7A6HA_HJcXcveaI5QtH6-DF_cpan-yktaXKPWOKPUy2r_Zjzss6Eem1i9z5hA5dJJ4F47IHzF2z42HIZnUnO-qMIe8UjSQzDbXTeDdKE0CjqVd-obebilB6fb4RSUn9B-bpZqG-Mf8H2CRHr-_rVXjX364KN1HyLypur_0VtNittXuCL7LSBA1XB-bLY79jUxuBXqifrhSkpY2iIlo64y7QiZ8ekFvkRX_WcmH6Nqvmuk-yNE8"/>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-low flex items-center justify-center text-[10px] text-on-surface-variant font-bold">+١٢</div>
+</div>
+<button class="text-primary text-sm font-medium hover:text-primary-dim transition-colors flex items-center gap-1">
+                                التفاصيل
+                                <span class="material-symbols-outlined text-[16px]">arrow_back</span> <!-- Left arrow for RTL -->
+</button>
+</div>
+</div>
+<!-- Session Card 2 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 relative overflow-hidden group shadow-[0_8px_30px_-4px_rgba(106,28,246,0.04)] hover:shadow-[0_16px_40px_-4px_rgba(106,28,246,0.08)] transition-all duration-300">
+<div class="absolute top-0 right-0 w-2 h-full bg-tertiary"></div>
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="inline-block px-3 py-1 rounded-full bg-tertiary-container/30 text-tertiary text-xs font-bold tracking-wider mb-2">فئة تحت ١٥ سنة</span>
+<h3 class="font-headline text-lg font-bold text-on-surface">لياقة بدنية وقوة</h3>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">fitness_center</span>
+</div>
+</div>
+<div class="space-y-3 mb-6">
+<div class="flex items-center gap-3 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span>٥:٣٠ مساءً - ٧:٠٠ مساءً</span>
+</div>
+<div class="flex items-center gap-3 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span>صالة الحديد</span>
+</div>
+<div class="flex items-center gap-3 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">sports</span>
+<span>المدرب: خالد عبدلله</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-surface-container-low/50">
+<div class="flex -space-x-2 rtl:space-x-reverse">
+<img alt="Athlete" class="w-8 h-8 rounded-full border-2 border-white" data-alt="Young athlete profile picture, neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsvqhbiMLT7l0u8FDMtRMaT46Gl2KS5gyRHfJf92VE3qVw4-NjM50_W1QUeAP0y8-JisR0EL8ODaZKQFz_0vIYJ_Fr9OOYKo83yAe7Z6s-qK3VucbsD_opERC4u-i1fMHW9kym2afLJ3zgLQqzR7OmPtb468-Hw3wcQ3VfuW24t_iy9ev7PtRAyvXBPUZ0Be9fEUaRznR7Gyc_h51_zBXJjtj3gndJ9zkEx_4o-e9p8hBQevYvg9arPQj5AzhYV-aRgqOZBESSIPw"/>
+<img alt="Athlete" class="w-8 h-8 rounded-full border-2 border-white" data-alt="Young athlete profile picture, neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD58b2-ZVZHgfw_MW2LTKmA6OFhPRdbQgGHIngpyySLNkAdc68a2bg84mIchjew5ArWQ7VVyY-RMGn-1bCaIQX5yRVvLYYk9nd7_-ghFn78mGIp7QKp4PrgZU0Mr04w_6Sssfn0UWNF3dSxGvFt1PcIdSuiOCt9j6LbeLQ0uXv5KX9D9Oyt-B5mUxJEQRj6d0dDpH5kDdP3krU1WMKfH2AJo7aA0QyN_rKf3h7vX4f5iK_yA2oZGYXpOPtcWS2jL0yqimT6npl5gBw"/>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-low flex items-center justify-center text-[10px] text-on-surface-variant font-bold">+١٨</div>
+</div>
+<button class="text-tertiary text-sm font-medium hover:text-tertiary-dim transition-colors flex items-center gap-1">
+                                التفاصيل
+                                <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+</button>
+</div>
+</div>
+<!-- Session Card 3 (Empty Slot Example) -->
+<div class="bg-surface-container-low/50 rounded-2xl p-6 border-2 border-dashed border-outline-variant/30 flex flex-col items-center justify-center text-center hover:bg-surface-container-low transition-colors cursor-pointer group min-h-[250px]">
+<div class="w-14 h-14 rounded-full bg-white flex items-center justify-center text-outline-variant group-hover:text-primary group-hover:scale-110 transition-all shadow-sm mb-4">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</div>
+<h3 class="font-headline text-md font-semibold text-on-surface-variant mb-1">فترة شاغرة</h3>
+<p class="text-xs text-outline">٧:٠٠ مساءً - ٨:٣٠ مساءً</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

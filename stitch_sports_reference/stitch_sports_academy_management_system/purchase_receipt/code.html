@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Academy Shop Receipt</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#cabaff",
+                        "outline-variant": "#abadb0",
+                        "surface": "#f5f6f9",
+                        "tertiary": "#9d365d",
+                        "on-primary": "#f7f0ff",
+                        "surface-dim": "#d1d5d9",
+                        "secondary-fixed": "#d8caff",
+                        "secondary-dim": "#5819db",
+                        "on-primary-container": "#2a0070",
+                        "primary-fixed": "#ac8eff",
+                        "on-surface": "#2c2f31",
+                        "on-error-container": "#510017",
+                        "surface-tint": "#6a1cf6",
+                        "inverse-on-surface": "#9b9da0",
+                        "surface-container": "#e6e8ec",
+                        "primary-fixed-dim": "#a07dff",
+                        "on-tertiary-fixed-variant": "#70103b",
+                        "on-secondary-fixed-variant": "#591bdc",
+                        "secondary": "#652fe7",
+                        "surface-bright": "#f5f6f9",
+                        "inverse-surface": "#0c0f11",
+                        "on-surface-variant": "#595c5e",
+                        "background": "#f5f6f9",
+                        "error-dim": "#a70138",
+                        "on-tertiary-fixed": "#380019",
+                        "error-container": "#f74b6d",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#dadde1",
+                        "on-secondary": "#f7f0ff",
+                        "surface-container-highest": "#dadde1",
+                        "error": "#b41340",
+                        "on-tertiary-container": "#640332",
+                        "outline": "#75777a",
+                        "on-background": "#2c2f31",
+                        "tertiary-dim": "#8d2951",
+                        "secondary-container": "#d8caff",
+                        "on-error": "#ffefef",
+                        "primary-dim": "#5d00e3",
+                        "primary": "#6a1cf6",
+                        "tertiary-fixed-dim": "#f57ca5",
+                        "on-tertiary": "#ffeff1",
+                        "surface-container-high": "#e0e3e6",
+                        "on-secondary-fixed": "#3b00a0",
+                        "primary-container": "#ac8eff",
+                        "on-secondary-container": "#5000d2",
+                        "surface-container-low": "#eff1f4",
+                        "on-primary-fixed-variant": "#350088",
+                        "inverse-primary": "#9d79ff",
+                        "tertiary-fixed": "#ff8db2",
+                        "tertiary-container": "#ff8db2",
+                        "on-primary-fixed": "#000000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased h-screen w-full flex items-center justify-center relative overflow-hidden">
+<!-- Blurred Background (Dashboard Context) -->
+<div class="absolute inset-0 bg-surface/50 backdrop-blur-md z-0 flex items-center justify-center pointer-events-none">
+<!-- Abstract Shapes to simulate dashboard underneath -->
+<div class="absolute top-10 right-10 w-64 h-64 bg-surface-container-low rounded-xl opacity-50"></div>
+<div class="absolute bottom-20 left-20 w-96 h-48 bg-surface-container-lowest shadow-sm rounded-xl opacity-50"></div>
+</div>
+<!-- Modal Overlay -->
+<div class="fixed inset-0 bg-on-surface/40 z-40 flex items-center justify-center px-4">
+<!-- Receipt Popup Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[32px_0_48px_-4px_rgba(106,28,246,0.08)] w-full max-w-md z-50 overflow-hidden flex flex-col transform transition-all">
+<!-- Header Section -->
+<div class="p-8 pb-6 flex flex-col items-center justify-center text-center relative border-b border-surface-container/50">
+<!-- Success Icon -->
+<div class="w-16 h-16 rounded-full bg-primary-container text-primary flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-4xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h2 class="font-headline font-bold text-2xl text-on-surface mb-1 tracking-tight">Kinetic Elite Academy</h2>
+<p class="text-on-surface-variant text-sm font-medium">تم الدفع بنجاح</p>
+<!-- Subtle Decorative Gradient -->
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-primary-dim"></div>
+</div>
+<!-- Receipt Details -->
+<div class="px-8 py-6 flex-1 overflow-y-auto">
+<div class="grid grid-cols-2 gap-4 mb-6 text-sm">
+<div>
+<p class="text-on-surface-variant mb-1">رقم الإيصال</p>
+<p class="font-semibold text-on-surface">#REC-84729</p>
+</div>
+<div class="text-left">
+<p class="text-on-surface-variant mb-1">التاريخ</p>
+<p class="font-semibold text-on-surface">٢٤ أكتوبر ٢٠٢٣</p>
+</div>
+<div>
+<p class="text-on-surface-variant mb-1">العميل</p>
+<p class="font-semibold text-on-surface">Ahmed Mohamed</p>
+</div>
+<div class="text-left">
+<p class="text-on-surface-variant mb-1">طريقة الدفع</p>
+<p class="font-semibold text-on-surface">بطاقة ائتمان</p>
+</div>
+</div>
+<!-- Itemized Table -->
+<div class="mb-6">
+<h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-3 pb-2 border-b border-surface-container">التفاصيل</h3>
+<div class="space-y-4">
+<!-- Item 1 -->
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-3">
+<span class="text-on-surface-variant font-medium">١x</span>
+<span class="text-on-surface font-medium">Team Jersey</span>
+</div>
+<span class="text-on-surface font-semibold">٢٥٠ SAR</span>
+</div>
+<!-- Item 2 -->
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-3">
+<span class="text-on-surface-variant font-medium">٢x</span>
+<span class="text-on-surface font-medium">Water Bottle</span>
+</div>
+<span class="text-on-surface font-semibold">٨٠ SAR</span>
+</div>
+</div>
+</div>
+<!-- Totals -->
+<div class="bg-surface-container-low rounded-lg p-4 mb-2">
+<div class="flex justify-between items-center text-sm mb-2">
+<span class="text-on-surface-variant">المجموع الفرعي</span>
+<span class="font-medium text-on-surface">٣٣٠ SAR</span>
+</div>
+<div class="flex justify-between items-center text-sm mb-3">
+<span class="text-on-surface-variant">الضريبة (١٥٪)</span>
+<span class="font-medium text-on-surface">٤٩.٥ SAR</span>
+</div>
+<div class="flex justify-between items-center border-t border-outline-variant/15 pt-3 mt-1">
+<span class="font-headline font-bold text-lg text-on-surface">الإجمالي</span>
+<span class="font-headline font-bold text-xl text-primary">٣٧٩.٥ SAR</span>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="p-6 bg-surface-container-highest/20 mt-auto border-t border-surface-container/50 flex flex-col gap-3">
+<button class="w-full bg-gradient-to-br from-primary to-primary-dim text-on-primary font-bold py-3 px-6 rounded-full hover:shadow-lg transition-all active:scale-98 flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-lg">print</span>
+                    طباعة الإيصال
+                </button>
+<button class="w-full bg-transparent text-primary font-semibold py-3 px-6 rounded-full hover:bg-surface-container-high transition-colors border border-transparent hover:border-outline-variant/15 flex justify-center items-center">
+                    إغلاق
+                </button>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}سجل الحضور{% endblock %}
+{% block page_title %}تاريخ سجلات الحضور والغياب{% endblock %}
+
+{% block content %}
+<div class="card-section">
+    <div class="flex justify-between items-center mb-8">
+        <h3 class="text-xl font-headline font-bold text-on-surface">السجلات التاريخية</h3>
+    </div>
+    
+    <div class="overflow-x-auto">
+        <table class="w-full text-right">
+            <thead>
+                <tr class="text-on-surface-variant text-sm border-b border-outline-variant/10">
+                    <th class="pb-4 font-bold">التاريخ</th>
+                    <th class="pb-4 font-bold">اللاعب</th>
+                    <th class="pb-4 font-bold">المجموعة</th>
+                    <th class="pb-4 font-bold text-center">الحالة</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in history %}
+                <tr class="border-b border-outline-variant/5 last:border-0 hover:bg-surface-container-low transition-colors">
+                    <td class="py-4 font-medium">{{ record.date|date:"Y-m-d" }}</td>
+                    <td class="py-4 font-bold">{{ record.player.full_name }}</td>
+                    <td class="py-4 text-on-surface-variant text-sm">{{ record.group.name }}</td>
+                    <td class="py-4 text-center">
+                        <span class="badge {% if record.status == 'present' %}badge-success{% else %}badge-error{% endif %}">
+                            {{ record.get_status_display }}
+                        </span>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4" class="py-12 text-center text-on-surface-variant">لا توجد سجلات حضور مسجلة حالياً</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

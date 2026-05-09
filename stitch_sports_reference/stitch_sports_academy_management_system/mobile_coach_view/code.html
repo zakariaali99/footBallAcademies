@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kinetic Elite - Coach Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary": "#f7f0ff",
+                        "surface": "#f5f6f9",
+                        "on-secondary-fixed-variant": "#591bdc",
+                        "on-tertiary-container": "#640332",
+                        "error-dim": "#a70138",
+                        "surface-container-highest": "#dadde1",
+                        "secondary-fixed": "#d8caff",
+                        "on-tertiary": "#ffeff1",
+                        "on-secondary-fixed": "#3b00a0",
+                        "primary-fixed-dim": "#a07dff",
+                        "primary-container": "#ac8eff",
+                        "surface-tint": "#6a1cf6",
+                        "surface-container": "#e6e8ec",
+                        "tertiary-container": "#ff8db2",
+                        "on-error-container": "#510017",
+                        "secondary-dim": "#5819db",
+                        "on-surface": "#2c2f31",
+                        "tertiary-fixed": "#ff8db2",
+                        "on-tertiary-fixed": "#380019",
+                        "primary-dim": "#5d00e3",
+                        "error-container": "#f74b6d",
+                        "on-surface-variant": "#595c5e",
+                        "surface-bright": "#f5f6f9",
+                        "surface-container-low": "#eff1f4",
+                        "primary": "#6a1cf6",
+                        "outline": "#75777a",
+                        "tertiary-dim": "#8d2951",
+                        "on-error": "#ffefef",
+                        "primary-fixed": "#ac8eff",
+                        "on-background": "#2c2f31",
+                        "error": "#b41340",
+                        "background": "#f5f6f9",
+                        "surface-variant": "#dadde1",
+                        "on-primary-container": "#2a0070",
+                        "on-primary-fixed-variant": "#350088",
+                        "tertiary": "#9d365d",
+                        "inverse-on-surface": "#9b9da0",
+                        "secondary": "#652fe7",
+                        "on-secondary-container": "#5000d2",
+                        "secondary-fixed-dim": "#cabaff",
+                        "on-primary-fixed": "#000000",
+                        "on-tertiary-fixed-variant": "#70103b",
+                        "inverse-primary": "#9d79ff",
+                        "inverse-surface": "#0c0f11",
+                        "tertiary-fixed-dim": "#f57ca5",
+                        "secondary-container": "#d8caff",
+                        "outline-variant": "#abadb0",
+                        "surface-container-high": "#e0e3e6",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#d1d5d9",
+                        "on-secondary": "#f7f0ff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6, .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen relative pb-28 md:hidden">
+<!-- TopAppBar -->
+<header class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl docked full-width top-0 sticky bg-gradient-to-b from-transparent to-slate-100/10 shadow-[0_32px_48px_-4px_rgba(106,28,246,0.08)] flex justify-between items-center px-6 py-4 w-full z-50">
+<!-- Brand -->
+<div class="font-['Plus_Jakarta_Sans'] font-extrabold text-transparent bg-clip-text bg-gradient-to-br from-violet-600 to-purple-800 tracking-tight text-2xl" dir="ltr">
+            Kinetic Elite
+        </div>
+<!-- Trailing -->
+<div class="flex items-center gap-4">
+<button class="hover:opacity-80 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-violet-700 dark:text-violet-400">notifications</span>
+</button>
+<img alt="Coach Profile Picture" class="w-10 h-10 rounded-full object-cover border-2 border-white/50" data-alt="Close-up portrait of a professional athletic coach looking focused, wearing sports attire, studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKS-T5yrr_u-MMNn-jjEHAkkqeSJQJ-w6QcR3FrunsxUvqRTWW2_kFkzgwZNa0i38QpprV50nga_e8zThkroO_1Q2yRYV1QTjB3d_QNQLeGHGp6GpqBgWQ_xWF-YXG3g9I98cuLhXwJsua-RgAI8A39iQCZrvKo-saQYREBb8jm-7S569WM8gtVVlpx3VzZCkQuYmkc4rDphA1T3DFJPLmOJOO5qI-B81apCiWJ8pcNBSCWAonBwTBRStGn6AnQJygrD1163qO_iw"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="px-4 pt-6 space-y-8">
+<!-- Welcome Section -->
+<section class="space-y-2">
+<h1 class="font-headline text-3xl tracking-tight font-extrabold text-on-surface">مرحباً كابتن أحمد،</h1>
+<p class="font-body text-outline font-medium text-lg">لديك <span class="text-primary font-bold">3 حصص</span> ومباراة واحدة اليوم.</p>
+</section>
+<!-- Quick Actions Bento Grid -->
+<section class="grid grid-cols-2 gap-4">
+<!-- Primary Action: Record Attendance -->
+<button class="col-span-2 p-6 rounded-[24px] bg-gradient-to-br from-primary to-primary-dim text-on-primary flex items-center justify-between shadow-[0_32px_48px_-4px_rgba(106,28,246,0.08)] hover:scale-[0.98] transition-transform duration-200">
+<div class="flex flex-col items-start gap-2">
+<span class="font-headline text-2xl font-bold tracking-tight">تسجيل الحضور</span>
+<span class="font-body text-sm opacity-80">تحضير اللاعبين لتمرين اليوم</span>
+</div>
+<div class="w-14 h-14 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">how_to_reg</span>
+</div>
+</button>
+<!-- Secondary Action: Log Match -->
+<button class="col-span-1 p-5 rounded-[20px] bg-surface-container-lowest text-primary flex flex-col items-start gap-4 shadow-sm hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-3xl text-secondary-dim">sports_score</span>
+<span class="font-headline text-lg font-bold leading-tight">تسجيل نتيجة<br/>المباراة</span>
+</button>
+<!-- Tertiary Action: Player Stats -->
+<button class="col-span-1 p-5 rounded-[20px] bg-surface-container-highest/60 backdrop-blur-[20px] text-on-surface flex flex-col items-start gap-4 shadow-sm hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-3xl text-tertiary">analytics</span>
+<span class="font-headline text-lg font-bold leading-tight">إحصائيات<br/>اللاعبين</span>
+</button>
+</section>
+<!-- Today's Schedule -->
+<section class="bg-surface-container-low rounded-[24px] p-5 space-y-5 shadow-sm">
+<div class="flex justify-between items-center px-1">
+<h2 class="font-headline text-xs font-bold uppercase tracking-[0.1em] text-on-surface-variant">جدول اليوم</h2>
+<button class="text-primary text-sm font-semibold hover:opacity-80 transition-opacity">عرض الكل</button>
+</div>
+<div class="space-y-3">
+<!-- Event 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 flex justify-between items-center shadow-sm relative overflow-hidden group">
+<div class="absolute right-0 top-0 bottom-0 w-1.5 bg-primary rounded-r-xl"></div>
+<div class="flex items-center gap-4 pr-3">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex flex-col items-center justify-center">
+<span class="font-headline font-bold text-sm">16:00</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<h3 class="font-headline font-bold text-on-surface text-base">تدريب تكتيكي</h3>
+<p class="font-body text-xs text-outline font-medium">تحت 15 سنة • الملعب الرئيسي</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_left</span>
+</div>
+<!-- Event 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 flex justify-between items-center shadow-sm relative overflow-hidden">
+<div class="absolute right-0 top-0 bottom-0 w-1.5 bg-tertiary rounded-r-xl"></div>
+<div class="flex items-center gap-4 pr-3">
+<div class="w-12 h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex flex-col items-center justify-center">
+<span class="font-headline font-bold text-sm">18:30</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<h3 class="font-headline font-bold text-on-surface text-base">مباراة ودية: الأهلي</h3>
+<p class="font-body text-xs text-outline font-medium">الفريق الأول • الملعب الفرعي أ</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_left</span>
+</div>
+<!-- Event 3 -->
+<div class="bg-surface-container-lowest opacity-60 rounded-xl p-4 flex justify-between items-center shadow-sm relative overflow-hidden">
+<div class="absolute right-0 top-0 bottom-0 w-1.5 bg-outline rounded-r-xl"></div>
+<div class="flex items-center gap-4 pr-3">
+<div class="w-12 h-12 rounded-full bg-surface-container-high text-on-surface-variant flex flex-col items-center justify-center">
+<span class="font-headline font-bold text-sm">20:00</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<h3 class="font-headline font-bold text-on-surface text-base">اجتماع الجهاز الفني</h3>
+<p class="font-body text-xs text-outline font-medium">غرفة الاجتماعات</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_left</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl fixed bottom-0 w-full rounded-t-[24px] overflow-hidden bg-transparent shadow-[0_-8px_32px_rgba(106,28,246,0.1)] z-50" dir="ltr">
+<div class="flex justify-around items-center px-4 pt-3 pb-8 w-full">
+<!-- Home (Active) -->
+<button class="flex flex-col items-center justify-center bg-violet-100/50 dark:bg-violet-900/30 text-violet-700 dark:text-violet-200 rounded-[20px] px-5 py-2 hover:opacity-80 transition-opacity scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-['Inter'] text-[10px] font-bold uppercase tracking-[0.1em] mt-1">Home</span>
+</button>
+<!-- Attendance (Inactive) -->
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-violet-500 transition-colors">
+<span class="material-symbols-outlined">how_to_reg</span>
+<span class="font-['Inter'] text-[10px] font-bold uppercase tracking-[0.1em] mt-1">Attendance</span>
+</button>
+<!-- Matches (Inactive) -->
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-violet-500 transition-colors">
+<span class="material-symbols-outlined">sports_score</span>
+<span class="font-['Inter'] text-[10px] font-bold uppercase tracking-[0.1em] mt-1">Matches</span>
+</button>
+<!-- Schedule (Inactive) -->
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-violet-500 transition-colors">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-['Inter'] text-[10px] font-bold uppercase tracking-[0.1em] mt-1">Schedule</span>
+</button>
+<!-- More (Inactive) -->
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-violet-500 transition-colors">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-['Inter'] text-[10px] font-bold uppercase tracking-[0.1em] mt-1">More</span>
+</button>
+</div>
+</nav>
+</body></html>

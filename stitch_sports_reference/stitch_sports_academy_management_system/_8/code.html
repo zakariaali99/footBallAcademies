@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>إضافة تدريب جديد - Kinetic Elite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#2a0070",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#652fe7",
+                        "secondary-dim": "#5819db",
+                        "primary": "#6a1cf6",
+                        "primary-container": "#ac8eff",
+                        "on-secondary-fixed-variant": "#591bdc",
+                        "surface-container-low": "#eff1f4",
+                        "secondary-fixed-dim": "#cabaff",
+                        "on-primary-fixed": "#000000",
+                        "secondary-fixed": "#d8caff",
+                        "primary-dim": "#5d00e3",
+                        "on-secondary-container": "#5000d2",
+                        "surface-container": "#e6e8ec",
+                        "surface-bright": "#f5f6f9",
+                        "tertiary-fixed-dim": "#f57ca5",
+                        "primary-fixed-dim": "#a07dff",
+                        "inverse-surface": "#0c0f11",
+                        "error": "#b41340",
+                        "surface-container-high": "#e0e3e6",
+                        "on-tertiary-fixed": "#380019",
+                        "outline-variant": "#abadb0",
+                        "surface-container-highest": "#dadde1",
+                        "on-secondary": "#f7f0ff",
+                        "error-container": "#f74b6d",
+                        "outline": "#75777a",
+                        "secondary-container": "#d8caff",
+                        "tertiary-dim": "#8d2951",
+                        "error-dim": "#a70138",
+                        "on-primary": "#f7f0ff",
+                        "tertiary-fixed": "#ff8db2",
+                        "inverse-primary": "#9d79ff",
+                        "on-primary-fixed-variant": "#350088",
+                        "surface-variant": "#dadde1",
+                        "inverse-on-surface": "#9b9da0",
+                        "tertiary-container": "#ff8db2",
+                        "on-background": "#2c2f31",
+                        "tertiary": "#9d365d",
+                        "primary-fixed": "#ac8eff",
+                        "on-error": "#ffefef",
+                        "surface-dim": "#d1d5d9",
+                        "on-surface": "#2c2f31",
+                        "on-tertiary": "#ffeff1",
+                        "surface": "#f5f6f9",
+                        "background": "#f5f6f9",
+                        "on-tertiary-container": "#640332",
+                        "on-error-container": "#510017",
+                        "on-tertiary-fixed-variant": "#70103b",
+                        "surface-tint": "#6a1cf6",
+                        "on-surface-variant": "#595c5e",
+                        "on-secondary-fixed": "#3b00a0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .bg-gradient-primary { background: linear-gradient(135deg, #6a1cf6 0%, #5d00e3 100%); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar -->
+<nav class="bg-white/70 dark:bg-zinc-900/70 backdrop-blur-xl fixed left-0 top-0 h-screen w-72 z-40 shadow-[32px_0_48px_-4px_rgba(106,28,246,0.08)] hidden md:flex flex-col py-8 right-0 border-l border-surface-container-highest">
+<div class="px-8 mb-10 flex flex-col items-center">
+<div class="w-16 h-16 rounded-2xl bg-gradient-primary flex items-center justify-center shadow-[0_8px_16px_rgba(106,28,246,0.3)] mb-4">
+<span class="material-symbols-outlined text-white text-3xl" data-icon="sports_martial_arts">sports_martial_arts</span>
+</div>
+<h1 class="text-2xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-violet-600 to-indigo-800 font-headline">Elite Performance</h1>
+<p class="text-xs text-on-surface-variant mt-1 font-medium">Kinetic Academy Admin</p>
+</div>
+<div class="flex-1 overflow-y-auto px-4 space-y-2">
+<a class="flex items-center gap-4 text-slate-500 dark:text-slate-400 py-3 px-6 hover:bg-slate-50 dark:hover:bg-zinc-800/50 rounded-xl hover:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium tracking-tight text-sm">Overview</span>
+</a>
+<a class="flex items-center gap-4 text-slate-500 dark:text-slate-400 py-3 px-6 hover:bg-slate-50 dark:hover:bg-zinc-800/50 rounded-xl hover:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium tracking-tight text-sm">Players</span>
+</a>
+<a class="flex items-center gap-4 bg-violet-600/10 text-violet-600 font-bold border-r-4 border-violet-600 py-3 px-6 rounded-xl scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-primary" data-icon="fitness_center">fitness_center</span>
+<span class="font-['Plus_Jakarta_Sans'] tracking-tight text-sm">Training</span>
+</a>
+<a class="flex items-center gap-4 text-slate-500 dark:text-slate-400 py-3 px-6 hover:bg-slate-50 dark:hover:bg-zinc-800/50 rounded-xl hover:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium tracking-tight text-sm">Settings</span>
+</a>
+</div>
+<div class="px-6 mt-auto">
+<button class="w-full py-3 bg-gradient-primary text-white rounded-xl font-medium shadow-md hover:shadow-lg transition-all duration-200 hover:scale-[0.98]">
+                Quick Performance Check
+            </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 mr-0 md:mr-72 min-h-screen flex flex-col relative">
+<!-- TopNavBar -->
+<header class="bg-slate-50/80 dark:bg-zinc-950/80 backdrop-blur-md fixed top-0 right-0 md:w-[calc(100%-18rem)] w-full h-20 z-30 flex items-center justify-between px-8 transition-all duration-300 ease-out shadow-none border-b border-surface-container-highest">
+<div class="flex items-center gap-4">
+<h2 class="text-xl font-bold font-headline text-on-surface">إضافة تدريب جديد</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-4 text-slate-400">
+<button class="hover:text-violet-500 transition-colors"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="hover:text-violet-500 transition-colors"><span class="material-symbols-outlined" data-icon="mail">mail</span></button>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant/30 overflow-hidden">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="close up of a professional man in athletic coaching gear looking confident" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7qvW1hbMhWN8JDyxZOaeOJEPYiS4hd_ESr0SUsclbtEUAa4iBo_IJvWwtyIGgp32sSGEiuFJTv2k2yxq_x4u0bCVtrsl13fqIY9euy_ZyWMr_198Bxc-FGZB34tpO32Qxt1qY0DfU8NZp8quiDINCfYagRnFj1wVjmoBuAV43iiyxSRKmlTpESfUmRxpKJKD_CkVdOAdWa71996cuf7abGttmL1rvHn9JhgZPkrIuO8xKoHfcQP72QA27ZLSfo0bdk7xAeuqCFgM"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="pt-28 px-4 md:px-10 pb-12 flex-1 w-full max-w-5xl mx-auto">
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-[0_8px_30px_rgba(106,28,246,0.04)] border border-surface-container-low">
+<form class="space-y-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Date Selection -->
+<div class="space-y-2">
+<label class="block text-sm font-semibold text-on-surface uppercase tracking-wider font-headline">التاريخ</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors" data-icon="calendar_month">calendar_month</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg py-3 pr-12 pl-4 text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-fixed/30 transition-all outline-none" type="date"/>
+</div>
+</div>
+<!-- Time Selection -->
+<div class="space-y-2">
+<label class="block text-sm font-semibold text-on-surface uppercase tracking-wider font-headline">الوقت</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors" data-icon="schedule">schedule</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg py-3 pr-12 pl-4 text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-fixed/30 transition-all outline-none" type="time"/>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Group Selection -->
+<div class="space-y-2">
+<label class="block text-sm font-semibold text-on-surface uppercase tracking-wider font-headline">المجموعة</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors" data-icon="groups">groups</span>
+<select class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg py-3 pr-12 pl-4 text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-fixed/30 transition-all outline-none appearance-none cursor-pointer">
+<option disabled="" selected="" value="">اختر المجموعة</option>
+<option value="u18">فريق تحت 18 سنة</option>
+<option value="u16">فريق تحت 16 سنة</option>
+<option value="elite">فريق النخبة</option>
+</select>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<!-- Coach Selection -->
+<div class="space-y-2">
+<label class="block text-sm font-semibold text-on-surface uppercase tracking-wider font-headline">المدرب</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors" data-icon="sports">sports</span>
+<select class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg py-3 pr-12 pl-4 text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-fixed/30 transition-all outline-none appearance-none cursor-pointer">
+<option disabled="" selected="" value="">اختر المدرب</option>
+<option value="ahmed">أحمد محمود</option>
+<option value="khalid">خالد عبد الله</option>
+<option value="tariq">طارق حسن</option>
+</select>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Field Selection -->
+<div class="space-y-2">
+<label class="block text-sm font-semibold text-on-surface uppercase tracking-wider font-headline">الملعب / الميدان</label>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<label class="relative flex cursor-pointer">
+<input checked="" class="peer sr-only" name="field" type="radio"/>
+<div class="w-full p-4 rounded-xl border border-outline-variant/30 peer-checked:border-primary peer-checked:bg-primary-container/10 transition-all text-center group hover:border-primary/50">
+<span class="material-symbols-outlined text-outline group-hover:text-primary peer-checked:text-primary mb-2 block" data-icon="stadium">stadium</span>
+<span class="font-medium text-sm text-on-surface peer-checked:text-primary">الملعب الرئيسي</span>
+</div>
+</label>
+<label class="relative flex cursor-pointer">
+<input class="peer sr-only" name="field" type="radio"/>
+<div class="w-full p-4 rounded-xl border border-outline-variant/30 peer-checked:border-primary peer-checked:bg-primary-container/10 transition-all text-center group hover:border-primary/50">
+<span class="material-symbols-outlined text-outline group-hover:text-primary peer-checked:text-primary mb-2 block" data-icon="sports_soccer">sports_soccer</span>
+<span class="font-medium text-sm text-on-surface peer-checked:text-primary">ملعب التدريب أ</span>
+</div>
+</label>
+<label class="relative flex cursor-pointer">
+<input class="peer sr-only" name="field" type="radio"/>
+<div class="w-full p-4 rounded-xl border border-outline-variant/30 peer-checked:border-primary peer-checked:bg-primary-container/10 transition-all text-center group hover:border-primary/50">
+<span class="material-symbols-outlined text-outline group-hover:text-primary peer-checked:text-primary mb-2 block" data-icon="sports_soccer">sports_soccer</span>
+<span class="font-medium text-sm text-on-surface peer-checked:text-primary">ملعب التدريب ب</span>
+</div>
+</label>
+<label class="relative flex cursor-pointer">
+<input class="peer sr-only" name="field" type="radio"/>
+<div class="w-full p-4 rounded-xl border border-outline-variant/30 peer-checked:border-primary peer-checked:bg-primary-container/10 transition-all text-center group hover:border-primary/50">
+<span class="material-symbols-outlined text-outline group-hover:text-primary peer-checked:text-primary mb-2 block" data-icon="fitness_center">fitness_center</span>
+<span class="font-medium text-sm text-on-surface peer-checked:text-primary">صالة الألعاب</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Notes -->
+<div class="space-y-2">
+<label class="block text-sm font-semibold text-on-surface uppercase tracking-wider font-headline">ملاحظات إضافية</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg py-3 px-4 text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-fixed/30 transition-all outline-none resize-none" placeholder="أضف أي تفاصيل أخرى حول الجلسة التدريبية..." rows="4"></textarea>
+</div>
+<!-- Actions -->
+<div class="flex items-center justify-end gap-4 pt-6 border-t border-surface-container-low">
+<button class="px-6 py-3 rounded-full border border-outline-variant text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors text-sm font-headline tracking-wide" type="button">
+                            إلغاء
+                        </button>
+<button class="px-8 py-3 rounded-full bg-gradient-primary text-white font-medium shadow-[0_8px_16px_rgba(106,28,246,0.2)] hover:shadow-[0_12px_24px_rgba(106,28,246,0.3)] hover:scale-[0.98] transition-all text-sm font-headline tracking-wide flex items-center gap-2" type="submit">
+<span class="material-symbols-outlined text-sm" data-icon="save">save</span>
+                            حفظ التدريب
+                        </button>
+</div>
+</form>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}تسجيل مباراة{% endblock %}
+{% block page_title %}إضافة مباراة جديدة{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="card-section">
+        <h3 class="text-xl font-headline font-bold mb-8">بيانات المباراة</h3>
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="form-group">
+                    <label class="form-label" for="{{ form.group.id_for_label }}">{{ form.group.label }}</label>
+                    {{ form.group }}
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="{{ form.opponent.id_for_label }}">{{ form.opponent.label }}</label>
+                    {{ form.opponent }}
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="{{ form.date.id_for_label }}">{{ form.date.label }}</label>
+                    {{ form.date }}
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="{{ form.time.id_for_label }}">{{ form.time.label }}</label>
+                    {{ form.time }}
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="{{ form.status.id_for_label }}">{{ form.status.label }}</label>
+                    {{ form.status }}
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="{{ form.result.id_for_label }}">{{ form.result.label }}</label>
+                    {{ form.result }}
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="{{ form.our_score.id_for_label }}">{{ form.our_score.label }}</label>
+                    {{ form.our_score }}
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="{{ form.opponent_score.id_for_label }}">{{ form.opponent_score.label }}</label>
+                    {{ form.opponent_score }}
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="{{ form.location.id_for_label }}">{{ form.location.label }}</label>
+                {{ form.location }}
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="{{ form.notes.id_for_label }}">{{ form.notes.label }}</label>
+                {{ form.notes }}
+            </div>
+
+            <div class="flex justify-end gap-4 pt-4">
+                <a href="{% url 'matches:list' %}" class="px-8 py-3 rounded-full border border-outline-variant/30 text-on-surface font-headline font-bold hover:bg-surface-container-high transition-colors">إلغاء</a>
+                <button type="submit" class="btn-primary px-10">حفظ المباراة</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

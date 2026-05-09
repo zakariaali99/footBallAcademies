@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}ملف {{ player.full_name }}{% endblock %}
+{% block page_title %}الملف الشخصي للاعب{% endblock %}
+
+{% block content %}
+
+<div class="space-y-8">
+    
+    <!-- Header Profile Card -->
+    <div class="card-section relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-64 h-64 bg-primary/5 rounded-br-full -z-10"></div>
+        
+        <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
+            <!-- Profile Photo -->
+            <div class="relative">
+                <div class="w-40 h-40 rounded-3xl border-4 border-surface overflow-hidden shadow-elevated bg-primary-container/10">
+                    {% if player.photo %}
+                        <img src="{{ player.photo.url }}" class="w-full h-full object-cover">
+                    {% else %}
+                        <div class="w-full h-full flex items-center justify-center text-primary/30">
+                            <span class="material-symbols-outlined text-6xl">person</span>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="absolute -bottom-2 -right-2 px-3 py-1 rounded-full bg-success text-white text-xs font-bold border-2 border-surface">
+                    {{ player.get_status_display }}
+                </div>
+            </div>
+            
+            <!-- Details -->
+            <div class="flex-1 text-center md:text-right">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                    <div>
+                        <h2 class="text-4xl font-headline font-black text-on-surface mb-2">{{ player.full_name }}</h2>
+                        <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                            <div class="flex items-center gap-2 text-on-surface-variant">
+                                <span class="material-symbols-outlined text-[20px]">diversity_3</span>
+                                <span class="font-bold">{{ player.group.name|default:"بدون مجموعة" }}</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-on-surface-variant">
+                                <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                                <span>{{ player.birth_date|date:"Y/m/d" }} ({{ player.age }} سنة)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 justify-center">
+                        <a href="tel:{{ player.phone }}" class="p-3 rounded-2xl bg-primary-container/10 text-primary hover:bg-primary-container/20 transition-all">
+                            <span class="material-symbols-outlined">call</span>
+                        </a>
+                        <button onclick="window.print()" class="p-3 rounded-2xl bg-surface-container-high text-on-surface-variant hover:text-primary transition-all no-print">
+                            <span class="material-symbols-outlined">print</span>
+                        </button>
+                        <a href="{% url 'players:edit' player.pk %}" class="btn-primary">
+                            <span class="material-symbols-outlined">edit</span>
+                            <span>تعديل الملف</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+                    <div class="p-4 rounded-2xl bg-surface-container-low text-center">
+                        <p class="text-xs text-on-surface-variant mb-1">نسبة الحضور</p>
+                        <p class="text-xl font-black text-primary">{{ player.attendance_rate }}%</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-surface-container-low text-center">
+                        <p class="text-xs text-on-surface-variant mb-1">حالة الاشتراك</p>
+                        <span class="badge {% if player.subscription_status == 'paid' %}badge-success{% else %}badge-error{% endif %}">
+                            {% if player.subscription_status == 'paid' %}منتظم{% else %}متأخر{% endif %}
+                        </span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-surface-container-low text-center">
+                        <p class="text-xs text-on-surface-variant mb-1">تاريخ الانضمام</p>
+                        <p class="text-sm font-bold">{{ player.join_date|date:"Y/m/d" }}</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-surface-container-low text-center">
+                        <p class="text-xs text-on-surface-variant mb-1">رقم ولي الأمر</p>
+                        <p class="text-sm font-bold" dir="ltr">{{ player.parent_phone }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Lower Sections (Tabs-like Layout) -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Attendance Side -->
+        <div class="lg:col-span-1 space-y-6">
+            <div class="card-section">
+                <h3 class="text-xl font-headline font-bold mb-6">سجل الحضور الأخير</h3>
+                <div class="space-y-4">
+                    {% for record in player.attendances.all|slice:":5" %}
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-low">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg {% if record.status == 'present' %}bg-success/10 text-success{% else %}bg-error/10 text-error{% endif %} flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[18px]">
+                                    {% if record.status == 'present' %}check_circle{% else %}cancel{% endif %}
+                                </span>
+                            </div>
+                            <span class="text-sm font-bold">{{ record.date|date:"d M Y" }}</span>
+                        </div>
+                        <span class="text-xs text-on-surface-variant">{{ record.get_status_display }}</span>
+                    </div>
+                    {% empty %}
+                    <p class="text-center text-on-surface-variant py-4">لا يوجد سجلات حالياً</p>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="card-section bg-primary text-white">
+                <h3 class="text-lg font-headline font-bold mb-4">ملاحظات فنية</h3>
+                <p class="text-sm leading-relaxed opacity-90">
+                    {{ player.notes|default:"لا توجد ملاحظات مسجلة حالياً." }}
+                </p>
+            </div>
+        </div>
+        
+        <!-- Financial/Matches Side -->
+        <div class="lg:col-span-2 space-y-6">
+            <div class="card-section">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-headline font-bold">تاريخ المدفوعات</h3>
+                    <a href="{% url 'finance:add_payment' %}?player={{ player.pk }}" class="text-sm font-bold text-primary flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[18px]">add</span> تسجيل دفعة
+                    </a>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right">
+                        <thead>
+                            <tr class="text-xs text-on-surface-variant border-b border-outline-variant/10">
+                                <th class="pb-3">التاريخ</th>
+                                <th class="pb-3">المبلغ</th>
+                                <th class="pb-3">البيان</th>
+                                <th class="pb-3">الطريقة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for payment in player.payments.all %}
+                            <tr class="border-b border-outline-variant/5 last:border-0 hover:bg-surface-container-low transition-colors">
+                                <td class="py-3 text-sm font-bold">{{ payment.date|date:"Y/m/d" }}</td>
+                                <td class="py-3 text-sm font-black text-primary">{{ payment.amount|floatformat:2|intcomma }} {{ academy.currency_symbol }}</td>
+                                <td class="py-3 text-sm text-on-surface-variant">{{ payment.description }}</td>
+                                <td class="py-3">
+                                    <span class="text-xs">{{ payment.get_payment_method_display }}</span>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="4" class="py-8 text-center text-on-surface-variant">لا توجد دفعات مسجلة</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="card-section">
+                <h3 class="text-xl font-headline font-bold mb-6">إحصائيات المباريات</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-6 rounded-2xl bg-surface-container-high flex flex-col items-center">
+                        <span class="material-symbols-outlined text-4xl text-primary mb-2">sports_soccer</span>
+                        <p class="text-2xl font-black">12</p>
+                        <p class="text-xs text-on-surface-variant font-bold">مباراة ملعوبة</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-surface-container-high flex flex-col items-center">
+                        <span class="material-symbols-outlined text-4xl text-tertiary mb-2">goal</span>
+                        <p class="text-2xl font-black">5</p>
+                        <p class="text-xs text-on-surface-variant font-bold">الأهداف</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-surface-container-high flex flex-col items-center">
+                        <span class="material-symbols-outlined text-4xl text-warning mb-2">hotel_class</span>
+                        <p class="text-2xl font-black">3</p>
+                        <p class="text-xs text-on-surface-variant font-bold">تمريرات حاسمة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+{% endblock %}

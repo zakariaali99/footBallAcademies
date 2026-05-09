@@ -1,0 +1,30 @@
+<header class="fixed top-0 start-0 end-0 md:start-72 h-20 z-40 bg-surface-container-low/80 backdrop-blur-md flex justify-between items-center px-6 md:px-12 transition-colors duration-300 shadow-sm border-b border-outline-variant/10">
+    <div class="flex items-center flex-1">
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden ms-4 text-primary hover:bg-primary-container/20 p-2 rounded-full transition-colors">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="relative w-full max-w-md hidden md:block">
+            <form action="{% url 'dashboard:search' %}" method="get" class="w-full">
+                <span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+                <input name="q" value="{{ query|default:'' }}" class="w-full bg-surface-container-lowest border border-outline-variant/15 rounded-full py-2.5 pr-11 pl-4 text-sm font-body text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-shadow placeholder:text-outline-variant ambient-shadow" placeholder="ابحث عن لاعبين، مجموعات..." type="text"/>
+            </form>
+        </div>
+    </div>
+    
+    <div class="flex items-center gap-2 md:gap-4">
+        <!-- Theme Toggle -->
+        <button id="themeToggle" class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-highest rounded-full transition-all" title="تبديل المظهر">
+            <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+            <span class="material-symbols-outlined hidden dark:block">light_mode</span>
+        </button>
+
+        <button class="relative p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-highest rounded-full transition-all">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+        </button>
+        <div class="h-10 w-10 rounded-full bg-surface-container-high border-2 border-surface-container-lowest overflow-hidden shadow-sm flex items-center justify-center font-bold text-primary">
+            {{ request.user.username|make_list|first|upper }}
+        </div>
+    </div>
+</header>

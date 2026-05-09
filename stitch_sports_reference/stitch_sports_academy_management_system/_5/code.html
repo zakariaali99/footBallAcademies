@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>إعدادات النظام | أكاديمية النخبة</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#3b00a0",
+                        "primary-fixed": "#ac8eff",
+                        "on-secondary": "#f7f0ff",
+                        "surface-container-highest": "#dadde1",
+                        "primary": "#6a1cf6",
+                        "surface-dim": "#d1d5d9",
+                        "tertiary-fixed-dim": "#f57ca5",
+                        "on-primary-container": "#2a0070",
+                        "on-tertiary-container": "#640332",
+                        "on-tertiary-fixed": "#380019",
+                        "secondary-dim": "#5819db",
+                        "on-surface-variant": "#595c5e",
+                        "secondary-fixed-dim": "#cabaff",
+                        "secondary": "#652fe7",
+                        "surface-container-high": "#e0e3e6",
+                        "surface-bright": "#f5f6f9",
+                        "inverse-primary": "#9d79ff",
+                        "on-error-container": "#510017",
+                        "background": "#f5f6f9",
+                        "on-tertiary": "#ffeff1",
+                        "on-secondary-container": "#5000d2",
+                        "secondary-fixed": "#d8caff",
+                        "on-error": "#ffefef",
+                        "on-primary-fixed": "#000000",
+                        "primary-container": "#ac8eff",
+                        "error-container": "#f74b6d",
+                        "on-background": "#2c2f31",
+                        "outline": "#75777a",
+                        "secondary-container": "#d8caff",
+                        "on-surface": "#2c2f31",
+                        "surface-tint": "#6a1cf6",
+                        "outline-variant": "#abadb0",
+                        "on-secondary-fixed-variant": "#591bdc",
+                        "on-tertiary-fixed-variant": "#70103b",
+                        "error": "#b41340",
+                        "tertiary": "#9d365d",
+                        "surface-variant": "#dadde1",
+                        "surface-container-low": "#eff1f4",
+                        "surface": "#f5f6f9",
+                        "inverse-surface": "#0c0f11",
+                        "primary-dim": "#5d00e3",
+                        "inverse-on-surface": "#9b9da0",
+                        "on-primary": "#f7f0ff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#a07dff",
+                        "tertiary-dim": "#8d2951",
+                        "surface-container": "#e6e8ec",
+                        "tertiary-container": "#ff8db2",
+                        "tertiary-fixed": "#ff8db2",
+                        "on-primary-fixed-variant": "#350088",
+                        "error-dim": "#a70138"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: theme('colors.surface'); color: theme('colors.on-surface'); }
+        h1, h2, h3, h4, h5, h6, .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex font-body">
+<!-- SideNavBar (Shared Component) -->
+<nav class="fixed right-0 top-0 h-full w-64 z-40 flex flex-col bg-[#f5f6f9]/70 dark:bg-[#1a1b1e]/70 backdrop-blur-xl rounded-l-2xl border-l-0 shadow-[0_32px_48px_-4px_rgba(106,28,246,0.08)] hidden md:flex">
+<!-- Brand Area -->
+<div class="p-6 flex flex-col items-center border-b border-[#eff1f4] dark:border-[#2c2f31]">
+<img alt="شعار الأكاديمية" class="w-16 h-16 rounded-full mb-3 object-cover shadow-sm" data-alt="modern abstract geometric sports logo with vibrant purple accents on a clean background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAY7o93VT-swMU1nQ0I091Oi5ki5wGGTlp_X9VnSM55QwA9D26eybLM7rz3YendF3z7kH_V5s4-sa8_fUcb0NSYMBWRZ5RhFBXuZxdf0quX9Sd0HY6T1eQw8Fc-XuhCcomvwXLWYyFiHwzNmKZCEM6naQQEdaGw7eXc8Sz3-MvoZoD7Vmwq7FIZCwzjpHcdWHSrpbCpk8KaOEEH8_UjMZXmuNHdC6sLYKqESCv0DRdN04G98z2TUEa9kh8d9RzbkPgRhAdq0YOfsBU"/>
+<h1 class="font-['Plus_Jakarta_Sans'] font-bold tracking-tight text-xl font-black text-primary">أكاديمية النخبة</h1>
+<p class="text-sm text-on-surface-variant mt-1">إدارة كرة القدم</p>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 py-6 flex flex-col gap-2 px-4">
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-[#2c2f31]/60 dark:text-white/60 hover:text-primary hover:bg-primary/5 transition-all duration-300 scale-95 active:scale-90 font-['Plus_Jakarta_Sans'] font-bold tracking-tight" href="#">
+<span class="material-symbols-outlined text-[24px]">dashboard</span>
+<span>لوحة التحكم</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-[#2c2f31]/60 dark:text-white/60 hover:text-primary hover:bg-primary/5 transition-all duration-300 scale-95 active:scale-90 font-['Plus_Jakarta_Sans'] font-bold tracking-tight" href="#">
+<span class="material-symbols-outlined text-[24px]">groups</span>
+<span>اللاعبين</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-[#2c2f31]/60 dark:text-white/60 hover:text-primary hover:bg-primary/5 transition-all duration-300 scale-95 active:scale-90 font-['Plus_Jakarta_Sans'] font-bold tracking-tight" href="#">
+<span class="material-symbols-outlined text-[24px]">sports_and_outdoors</span>
+<span>المدربين</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-[#2c2f31]/60 dark:text-white/60 hover:text-primary hover:bg-primary/5 transition-all duration-300 scale-95 active:scale-90 font-['Plus_Jakarta_Sans'] font-bold tracking-tight" href="#">
+<span class="material-symbols-outlined text-[24px]">calendar_today</span>
+<span>الجدول الزمني</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-[#2c2f31]/60 dark:text-white/60 hover:text-primary hover:bg-primary/5 transition-all duration-300 scale-95 active:scale-90 font-['Plus_Jakarta_Sans'] font-bold tracking-tight" href="#">
+<span class="material-symbols-outlined text-[24px]">payments</span>
+<span>المالية</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-primary font-bold relative after:absolute after:left-0 after:h-8 after:w-1 after:bg-primary after:rounded-r-full bg-primary/10 font-['Plus_Jakarta_Sans'] tracking-tight" href="#">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span>الإعدادات</span>
+</a>
+</div>
+<!-- Footer CTA -->
+<div class="p-6 mt-auto border-t border-[#eff1f4] dark:border-[#2c2f31]">
+<button class="w-full py-3 px-4 rounded-xl bg-gradient-to-br from-primary to-primary-dim text-white font-['Plus_Jakarta_Sans'] font-bold hover:shadow-lg hover:shadow-primary/30 transition-all duration-300 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">support_agent</span>
+<span>تواصل مع الدعم</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 mr-0 md:mr-64 relative min-h-screen bg-surface">
+<!-- TopAppBar (Shared Component) -->
+<header class="fixed top-0 right-0 md:right-64 left-0 h-16 flex items-center justify-between px-8 z-30 bg-[#f5f6f9]/80 dark:bg-[#1a1b1e]/80 backdrop-blur-md border-b border-primary/5">
+<!-- Title -->
+<div class="flex items-center gap-4">
+<h2 class="text-2xl font-black bg-gradient-to-r from-primary to-primary-dim bg-clip-text text-transparent font-['Plus_Jakarta_Sans']">إعدادات النظام</h2>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-6">
+<!-- Search (Placeholder based on search_bar: "on_left") -->
+<div class="hidden sm:flex items-center bg-surface-container-lowest rounded-full px-4 py-2 border border-primary/10 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all shadow-sm shadow-primary/5">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] ml-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 text-on-surface font-body outline-none placeholder:text-on-surface-variant/50" placeholder="بحث في الإعدادات..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-[#2c2f31] dark:text-white hover:text-primary transition-colors cursor-pointer active:opacity-70 p-2 rounded-full hover:bg-primary/5">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+</button>
+<button class="text-[#2c2f31] dark:text-white hover:text-primary transition-colors cursor-pointer active:opacity-70 p-2 rounded-full hover:bg-primary/5">
+<span class="material-symbols-outlined text-[24px]">help_outline</span>
+</button>
+</div>
+<!-- Profile -->
+<div class="h-10 w-10 rounded-full overflow-hidden border-2 border-primary/20 cursor-pointer hover:border-primary transition-colors shadow-sm">
+<img alt="صورة المدير" class="w-full h-full object-cover" data-alt="professional headshot of a sports academy manager in business casual attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj2oUd6PmlHEUDOwSk5uroyIETVuOB9GZxEgOsWSAZW25Xfdgeuag6M-zWrdabbmFPPzgCExvA78u49cvZ1d6HXrVSYe2dN91U-bYyeF-01PqCL-quBnAhEzmZKp0qDzCSqY4ufQu70MKADGqSTqcF744rO4yIP5nTMZ_TtKi8X7BDQ0wuIjEQyoMhnjeyzyM3veZfuXnHrccuBqqdIXAXPPiLI9JzPYPrnncN0Gsjz5JkLUddkV1uVQoFYOsUUflTEJ96-YU9I8A"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="pt-24 pb-12 px-8 max-w-7xl mx-auto space-y-8">
+<!-- Section 1: General Settings -->
+<section class="bg-surface-container-lowest rounded-2xl p-8 border border-primary/10 shadow-[0_12px_24px_-4px_rgba(106,28,246,0.05)]">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">tune</span>
+</div>
+<h3 class="font-headline text-xl font-bold text-on-surface">إعدادات عامة</h3>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Logo Upload -->
+<div class="col-span-1 flex flex-col items-center justify-center p-6 border-2 border-dashed border-primary/20 rounded-2xl bg-primary/5 hover:bg-primary/10 hover:border-primary/50 transition-all cursor-pointer group">
+<div class="w-24 h-24 rounded-full bg-surface-container-highest mb-4 overflow-hidden relative shadow-inner">
+<img alt="Current Logo" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="modern abstract geometric sports logo with vibrant purple accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKoWhmewtLBloRJ0qwJhKsR9Pjuq9F9-vsyBJX1aDhFVZTuJ7wdWit3qqJYdFxRenSeRi6EMj971ubOlPgeEBD-CMRcPo7ig1EA0ZPJf-2l2GU-mBQSDiMIgaCGFF0t3Cy9PNvEtgJ9fmtrkeDF-O8E4DttglrYGsi6z3rMCSrSzH1nEQ-Tr4YOJde3szctStEgVI4mCRZJJAtVRO3N-t3TyzP2hZ0QAhxkgH8F9RVMfQXeMr8nUtCYZ2KhI099qHkpW3mRChguzc"/>
+<div class="absolute inset-0 bg-primary/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white">photo_camera</span>
+</div>
+</div>
+<p class="font-headline font-semibold text-primary">رفع الشعار</p>
+<p class="text-xs text-on-surface-variant mt-2 text-center">PNG, JPG حتى 5MB</p>
+</div>
+<!-- Form Fields -->
+<div class="col-span-1 lg:col-span-2 space-y-6">
+<div>
+<label class="block font-headline text-sm font-semibold text-on-surface mb-2">اسم الأكاديمية</label>
+<input class="w-full bg-surface-bright rounded-xl border border-primary/10 px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-body text-on-surface outline-none shadow-sm shadow-primary/5" type="text" value="أكاديمية النخبة"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block font-headline text-sm font-semibold text-on-surface mb-2">رقم الهاتف للتواصل</label>
+<input class="w-full bg-surface-bright rounded-xl border border-primary/10 px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-body text-on-surface outline-none shadow-sm shadow-primary/5" dir="ltr" type="tel" value="+966 50 123 4567"/>
+</div>
+<div>
+<label class="block font-headline text-sm font-semibold text-on-surface mb-2">البريد الإلكتروني الرسمي</label>
+<input class="w-full bg-surface-bright rounded-xl border border-primary/10 px-4 py-3 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-body text-on-surface outline-none shadow-sm shadow-primary/5" dir="ltr" type="email" value="contact@eliteacademy.com"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Subscription & Financials -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<section class="bg-surface-container-lowest rounded-2xl p-8 border border-primary/10 shadow-[0_12px_24px_-4px_rgba(106,28,246,0.05)] relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -z-10"></div>
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+</div>
+<h3 class="font-headline text-xl font-bold text-on-surface">إعدادات الاشتراكات</h3>
+</div>
+</div>
+<div class="space-y-6">
+<div>
+<label class="block font-headline text-sm font-semibold text-on-surface mb-2">قيمة الاشتراك الشهري الأساسي</label>
+<div class="relative">
+<input class="w-full bg-surface-bright rounded-xl border border-primary/10 px-4 py-3 pl-16 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-body text-on-surface outline-none text-xl font-bold shadow-sm shadow-primary/5" type="number" value="450"/>
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-primary font-headline font-semibold">ر.س</span>
+</div>
+<p class="text-sm text-on-surface-variant mt-2">يتم تطبيقه على اللاعبين الجدد تلقائياً.</p>
+</div>
+<div class="pt-4 border-t border-primary/10">
+<button class="w-full py-3 rounded-xl bg-primary/10 text-primary font-headline font-bold hover:bg-primary/15 transition-colors">
+                                إدارة خطط التسعير المتقدمة
+                            </button>
+</div>
+</div>
+</section>
+<!-- Section 3: System Management -->
+<section class="bg-surface-container-lowest rounded-2xl p-8 border border-primary/10 shadow-[0_12px_24px_-4px_rgba(106,28,246,0.05)]">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dns</span>
+</div>
+<h3 class="font-headline text-xl font-bold text-on-surface">إدارة النظام</h3>
+</div>
+<div class="bg-surface-bright rounded-xl p-6 border border-primary/10 flex flex-col items-center text-center space-y-4 shadow-sm shadow-primary/5">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-2">
+<span class="material-symbols-outlined text-[32px]">cloud_done</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-lg text-primary">قاعدة البيانات محمية</h4>
+<p class="text-sm text-on-surface-variant mt-1">آخر نسخة احتياطية: اليوم، 08:30 صباحاً</p>
+</div>
+<button class="mt-4 px-8 py-3 rounded-full bg-gradient-to-r from-primary to-primary-dim text-white font-headline font-bold shadow-[0_8px_16px_-4px_rgba(106,28,246,0.3)] hover:scale-[0.98] transition-transform flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">cloud_sync</span>
+                            نسخ احتياطي الآن
+                        </button>
+</div>
+</section>
+</div>
+<!-- Section 4: User Management Mini-Card -->
+<section class="bg-surface-container-lowest rounded-2xl p-6 border border-primary/10 shadow-[0_12px_24px_-4px_rgba(106,28,246,0.05)] flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">manage_accounts</span>
+</div>
+<div>
+<h3 class="font-headline text-lg font-bold text-on-surface">إدارة المستخدمين والصلاحيات</h3>
+<p class="text-sm text-on-surface-variant">إضافة وتعديل صلاحيات الموظفين والمدربين في النظام.</p>
+</div>
+</div>
+<button class="p-3 rounded-xl border border-primary/20 text-primary hover:bg-primary/5 transition-colors flex items-center gap-2 font-headline font-semibold text-sm">
+                    إدارة الطاقم
+                    <span class="material-symbols-outlined text-[18px]">arrow_back</span> <!-- arrow_back because RTL -->
+</button>
+</section>
+<!-- Global Save Action -->
+<div class="flex justify-end pt-6 border-t border-primary/10">
+<div class="flex gap-4">
+<button class="px-6 py-3 rounded-full border border-primary/20 text-primary font-headline font-bold hover:bg-primary/5 transition-colors">
+                        إلغاء
+                    </button>
+<button class="px-8 py-3 rounded-full bg-gradient-to-r from-primary to-primary-dim text-white font-headline font-bold shadow-[0_8px_16px_-4px_rgba(106,28,246,0.3)] hover:opacity-90 transition-opacity">
+                        حفظ التغييرات
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

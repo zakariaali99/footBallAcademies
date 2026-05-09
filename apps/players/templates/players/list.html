@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}قائمة اللاعبين{% endblock %}
+{% block page_title %}إدارة اللاعبين{% endblock %}
+
+{% block content %}
+
+<div class="flex justify-between items-center mb-8">
+    <div class="flex gap-4">
+        <div class="bg-surface-container-lowest border border-outline-variant/15 rounded-full px-4 py-2 flex items-center gap-2">
+            <span class="material-symbols-outlined text-on-surface-variant">search</span>
+            <input type="text" placeholder="ابحث عن لاعب..." class="bg-transparent border-none outline-none font-body text-sm w-64">
+        </div>
+        <select class="bg-surface-container-lowest border border-outline-variant/15 rounded-full px-4 py-2 text-sm font-bold outline-none">
+            <option>جميع المجموعات</option>
+            <option>U10</option>
+            <option>U12</option>
+        </select>
+    </div>
+    
+    <a href="{% url 'players:create' %}" class="btn-primary">
+        <span class="material-symbols-outlined">person_add</span>
+        <span>إضافة لاعب جديد</span>
+    </a>
+</div>
+
+<div class="card-section">
+    <div class="overflow-x-auto">
+        <table class="w-full text-right border-collapse">
+            <thead>
+                <tr class="text-on-surface-variant text-sm border-b border-outline-variant/10">
+                    <th class="pb-4 font-bold">اللاعب</th>
+                    <th class="pb-4 font-bold">المجموعة</th>
+                    <th class="pb-4 font-bold">تاريخ الازدياد</th>
+                    <th class="pb-4 font-bold">الحالة</th>
+                    <th class="pb-4 font-bold">ولي الأمر</th>
+                    <th class="pb-4 font-bold text-left">الإجراءات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for player in players %}
+                <tr class="border-b border-outline-variant/5 last:border-0 hover:bg-surface-container-low transition-colors group">
+                    <td class="py-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center overflow-hidden">
+                                {% if player.photo %}
+                                    <img src="{{ player.photo.url }}" class="w-full h-full object-cover">
+                                {% else %}
+                                    <span class="material-symbols-outlined text-primary">person</span>
+                                {% endif %}
+                            </div>
+                            <span class="font-bold text-on-surface">{{ player.full_name }}</span>
+                        </div>
+                    </td>
+                    <td class="py-4 text-on-surface-variant font-medium">
+                        {{ player.group.name|default:"غير محدد" }}
+                    </td>
+                    <td class="py-4 text-on-surface-variant text-sm">
+                        {{ player.birth_date|date:"Y/m/d" }}
+                    </td>
+                    <td class="py-4">
+                        <span class="badge {% if player.status == 'active' %}badge-success{% elif player.status == 'suspended' %}badge-error{% else %}badge-warning{% endif %}">
+                            {{ player.get_status_display }}
+                        </span>
+                    </td>
+                    <td class="py-4 text-on-surface-variant text-sm" dir="ltr">
+                        {{ player.parent_phone }}
+                    </td>
+                    <td class="py-4 text-left">
+                        <div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <a href="{% url 'players:profile' player.pk %}" class="p-2 rounded-full hover:bg-primary-fixed/20 text-primary" title="عرض الملف">
+                                <span class="material-symbols-outlined">visibility</span>
+                            </a>
+                            <a href="{% url 'players:edit' player.pk %}" class="p-2 rounded-full hover:bg-primary-fixed/20 text-on-surface-variant" title="تعديل">
+                                <span class="material-symbols-outlined">edit</span>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="py-12 text-center text-on-surface-variant">
+                        <span class="material-symbols-outlined text-4xl mb-2">person_off</span>
+                        <p>لا يوجد لاعبين مسجلين حالياً</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
