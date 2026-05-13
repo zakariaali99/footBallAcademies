@@ -18,6 +18,7 @@ urlpatterns = [
     path('settings/', include('apps.settings_app.urls')),
     path('users/', include('apps.users.urls')),
     path('coaches/', include('apps.coaches.urls')),
+    path('api/', include('academy_project.api_urls')),
 ]
 
 if settings.DEBUG:
