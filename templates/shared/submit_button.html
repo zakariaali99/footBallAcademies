@@ -1,0 +1,15 @@
+{% comment %}
+  Reusable form submit button
+  Usage: {% include 'shared/submit_button.html' with text="حفظ" cancel_url="url:name" %}
+{% endcomment %}
+<div class="flex justify-end gap-4 pt-6 border-t border-outline-variant/10">
+    {% if cancel_url %}
+    <a href="{{ cancel_url }}" class="px-8 py-3 rounded-full border border-outline-variant/30 text-on-surface font-headline font-bold hover:bg-surface-container-high transition-colors">
+        إلغاء
+    </a>
+    {% endif %}
+    <button type="submit" class="btn-primary px-10">
+        {% if icon %}<span class="material-symbols-outlined">{{ icon }}</span>{% endif %}
+        <span>{{ text }}</span>
+    </button>
+</div>

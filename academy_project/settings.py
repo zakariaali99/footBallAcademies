@@ -54,6 +54,8 @@ INSTALLED_APPS = [
     'apps.shop',
     'apps.reports',
     'apps.settings_app',
+    'apps.users',
+    'apps.coaches',
 ]
 
 MIDDLEWARE = [

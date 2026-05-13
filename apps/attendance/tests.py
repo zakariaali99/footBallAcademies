@@ -75,6 +75,7 @@ class AttendanceModelTest(TestCase):
         from apps.training.models import Training
         training = Training.objects.create(
             title='Morning Session',
+            group=self.group,
             date='2026-05-09',
             start_time='08:00:00',
             end_time='10:00:00'
@@ -131,7 +132,9 @@ class AttendanceViewTest(TestCase):
         self.client.login(username='testcoach', password='testpass123')
         response = self.client.get('/attendance/')
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'تسجيل الحضور اليومي')
+        # Check for key elements in the response
+        self.assertContains(response, 'اختر المجموعة')
+        self.assertContains(response, 'تاريخ اليوم')
         
     def test_attendance_history_view(self):
         """Test the attendance history view"""

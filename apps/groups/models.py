@@ -19,9 +19,24 @@ class Group(models.Model):
         verbose_name = 'مجموعة'
         verbose_name_plural = 'المجموعات'
         ordering = ['age_from']
+        indexes = [
+            models.Index(fields=['name']),
+            models.Index(fields=['is_active']),
+            models.Index(fields=['coach']),
+        ]
 
     def __str__(self):
         return f"{self.name} ({self.age_from}-{self.age_to} سنة)"
+
+    def clean(self):
+        super().clean()
+        if self.age_from is not None and self.age_to is not None:
+            if self.age_from > self.age_to:
+                from django.core.exceptions import ValidationError
+                raise ValidationError({'age_to': 'العمر الأدنى يجب أن يكون أقل من أو يساوي العمر الأعلى'})
+            if self.age_from < 1 or self.age_to < 1:
+                from django.core.exceptions import ValidationError
+                raise ValidationError({'age_from': 'العمر يجب أن يكون رقم موجب'})
 
     @property
     def player_count(self):

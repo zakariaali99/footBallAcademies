@@ -14,9 +14,23 @@ class Product(models.Model):
     class Meta:
         verbose_name = 'منتج'
         verbose_name_plural = 'المنتجات'
+        indexes = [
+            models.Index(fields=['is_active']),
+            models.Index(fields=['name']),
+        ]
+
+    def clean(self):
+        super().clean()
+        if self.price is not None and self.price <= 0:
+            from django.core.exceptions import ValidationError
+            raise ValidationError({'price': 'السعر يجب أن يكون أكبر من صفر'})
+        if self.quantity is not None and self.quantity < 0:
+            from django.core.exceptions import ValidationError
+            raise ValidationError({'quantity': 'الكمية لا يمكن أن تكون سالبة'})
 
     def __str__(self):
         return self.name
+
 
 class Sale(models.Model):
     """عملية بيع"""
@@ -33,6 +47,11 @@ class Sale(models.Model):
         verbose_name = 'عملية بيع'
         verbose_name_plural = 'المبيعات'
         ordering = ['-date']
+        indexes = [
+            models.Index(fields=['player', 'date']),
+            models.Index(fields=['product', 'date']),
+            models.Index(fields=['date']),
+        ]
 
     def __str__(self):
         return f"{self.product.name} x {self.quantity} - {self.player.full_name}"

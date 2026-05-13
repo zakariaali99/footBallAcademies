@@ -1,0 +1,21 @@
+{% comment %}
+  Reusable form input component
+  Usage: {% include 'shared/form_input.html' with field=form.full_name %}
+{% endcomment %}
+{% if field.is_hidden %}{{ field }}{% else %}
+<div class="form-group{% if field.errors %} has-error{% endif %}">
+    {% if label %}
+    <label class="form-label" for="{{ field.id_for_label }}">{{ label }}</label>
+    {% else %}
+    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {% endif %}
+    
+    {{ field }}
+    
+    {% if field.errors %}
+    <p class="text-error text-xs mt-1">{{ field.errors.0 }}</p>
+    {% elif help_text %}
+    <p class="text-on-surface-variant text-xs mt-1">{{ help_text }}</p>
+    {% endif %}
+</div>
+{% endif %}

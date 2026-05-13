@@ -33,6 +33,11 @@ class Match(models.Model):
         verbose_name = 'مباراة'
         verbose_name_plural = 'المباريات'
         ordering = ['-date']
+        indexes = [
+            models.Index(fields=['group', 'date']),
+            models.Index(fields=['status', 'date']),
+            models.Index(fields=['opponent']),
+        ]
 
     def __str__(self):
         return f"{self.group.name} vs {self.opponent} ({self.date})"

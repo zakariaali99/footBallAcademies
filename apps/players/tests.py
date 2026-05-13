@@ -2,6 +2,7 @@ from django.test import TestCase
 from django.contrib.auth import get_user_model
 from .models import Player
 from apps.groups.models import Group
+from datetime import date
 
 User = get_user_model()
 
@@ -17,7 +18,7 @@ class PlayerModelTest(TestCase):
         # Create a test player
         self.player = Player.objects.create(
             full_name='Ahmed Mohamed Ali',
-            birth_date='2012-05-15',
+            birth_date=date(2012, 5, 15),
             parent_phone='0912345678',
             group=self.group,
             status='active'
@@ -85,12 +86,12 @@ class PlayerViewTest(TestCase):
     def test_player_create_view(self):
         """Test the player create view"""
         self.client.login(username='testcoach', password='testpass123')
-        response = self.client.get('/players/create/')
+        response = self.client.get('/players/add/')
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'إضافة لاعب جديد')
         
         # Test POST request
-        response = self.client.post('/players/create/', {
+        response = self.client.post('/players/add/', {
             'full_name': 'Mohamed Ahmed Hassan',
             'birth_date': '2013-08-22',
             'phone': '0911223344',

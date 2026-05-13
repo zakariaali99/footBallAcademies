@@ -47,6 +47,27 @@ class Player(models.Model):
             (today.month, today.day) < (self.birth_date.month, self.birth_date.day)
         )
 
+    def clean(self):
+        from datetime import date as date_module
+        super().clean()
+        if self.birth_date:
+            age = (date_module.today() - self.birth_date).days // 365
+            if age < 5 or age > 50:
+                from django.core.exceptions import ValidationError
+                raise ValidationError({'birth_date': 'العمر يجب أن يكون بين 5 و 50 سنة'})
+        if self.phone:
+            import re
+            phone_clean = re.sub(r'[\s\-\(\)]', '', self.phone)
+            if not re.match(r'^\+?[0-9]{8,15}$', phone_clean):
+                from django.core.exceptions import ValidationError
+                raise ValidationError({'phone': 'رقم الهاتف غير صالح'})
+        if self.parent_phone:
+            import re
+            parent_phone_clean = re.sub(r'[\s\-\(\)]', '', self.parent_phone)
+            if not re.match(r'^\+?[0-9]{8,15}$', parent_phone_clean):
+                from django.core.exceptions import ValidationError
+                raise ValidationError({'parent_phone': 'رقم هاتف ولي الأمر غير صالح'})
+
     @property
     def subscription_status(self):
         """حالة الاشتراك: مدفوع أو متأخر"""

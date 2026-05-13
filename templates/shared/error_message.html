@@ -1,0 +1,11 @@
+{% comment %}
+  Reusable error message component
+  Usage: {% include 'shared/error_message.html' with errors=form.non_field_errors %}
+{% endcomment %}
+{% if errors %}
+<div class="bg-error/10 text-error p-4 rounded-xl mb-6">
+    {% for error in errors %}
+    <p>{{ error }}</p>
+    {% endfor %}
+</div>
+{% endif %}

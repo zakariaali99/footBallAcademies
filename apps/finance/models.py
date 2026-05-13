@@ -30,8 +30,15 @@ class Payment(models.Model):
             models.Index(fields=['amount']),
         ]
 
+    def clean(self):
+        super().clean()
+        if self.amount is not None and self.amount <= 0:
+            from django.core.exceptions import ValidationError
+            raise ValidationError({'amount': 'المبلغ يجب أن يكون أكبر من صفر'})
+
     def __str__(self):
         return f"{self.player.full_name} - {self.amount} ({self.date})"
+
 
 class Expense(models.Model):
     """مصروف"""
@@ -62,6 +69,12 @@ class Expense(models.Model):
             models.Index(fields=['amount']),
             models.Index(fields=['date', 'category']),
         ]
+
+    def clean(self):
+        super().clean()
+        if self.amount is not None and self.amount <= 0:
+            from django.core.exceptions import ValidationError
+            raise ValidationError({'amount': 'المبلغ يجب أن يكون أكبر من صفر'})
 
     def __str__(self):
         return f"{self.title} - {self.amount}"
