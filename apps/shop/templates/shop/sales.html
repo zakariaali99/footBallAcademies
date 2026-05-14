@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %}سجل المبيعات{% endblock %}
+{% block page_title %}سجل المبيعات{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-8">
+    <div>
+        <p class="text-on-surface-variant">جميع عمليات البيع المسجلة</p>
+    </div>
+    <div class="flex gap-4">
+        <a href="{% url 'shop:record_sale' %}" class="btn-primary">
+            <span class="material-symbols-outlined">shopping_cart_checkout</span>
+            <span>تسجيل عملية بيع</span>
+        </a>
+    </div>
+</div>
+
+<div class="card-section">
+    <div class="overflow-x-auto">
+        <table class="w-full text-right border-collapse">
+            <thead>
+                <tr class="text-on-surface-variant text-sm border-b border-outline-variant/10">
+                    <th class="pb-4 font-bold">المنتج</th>
+                    <th class="pb-4 font-bold">اللاعب</th>
+                    <th class="pb-4 font-bold">الكمية</th>
+                    <th class="pb-4 font-bold">الإجمالي</th>
+                    <th class="pb-4 font-bold">التاريخ</th>
+                    <th class="pb-4 font-bold">البائع</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in page_obj %}
+                <tr class="border-b border-outline-variant/5 last:border-0 hover:bg-surface-container-low transition-colors group">
+                    <td class="py-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined">{{ s.product.icon }}</span>
+                            </div>
+                            <span class="font-bold">{{ s.product.name }}</span>
+                        </div>
+                    </td>
+                    <td class="py-4 font-bold">{{ s.player.full_name }}</td>
+                    <td class="py-4">{{ s.quantity }}</td>
+                    <td class="py-4 font-black text-primary">{{ s.total_price|intcomma }} {{ academy.currency_symbol }}</td>
+                    <td class="py-4 text-sm text-on-surface-variant">{{ s.date|date:"Y/m/d" }}</td>
+                    <td class="py-4 text-sm text-on-surface-variant">{{ s.sold_by.get_full_name|default:s.sold_by.username }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="py-12 text-center text-on-surface-variant">
+                        <span class="material-symbols-outlined text-4xl mb-2">shopping_cart</span>
+                        <p>لا توجد مبيعات مسجلة</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% if page_obj.paginator.num_pages > 1 %}
+<div class="flex justify-center mt-8 gap-2">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}" class="px-4 py-2 rounded-full border border-outline-variant/30 text-on-surface font-bold hover:bg-surface-container-high transition-colors">السابق</a>
+    {% endif %}
+
+    <span class="px-4 py-2 text-on-surface-variant">
+        صفحة {{ page_obj.number }} من {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" class="px-4 py-2 rounded-full border border-outline-variant/30 text-on-surface font-bold hover:bg-surface-container-high transition-colors">التالي</a>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

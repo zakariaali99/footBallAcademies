@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}تعديل دفعة{% endblock %}
+{% block page_title %}تعديل بيانات الدفعة{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <div class="card-section">
+        <h3 class="text-xl font-headline font-bold mb-8">تعديل دفعة {{ payment.player.full_name }}</h3>
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label class="form-label" for="{{ form.player.id_for_label }}">{{ form.player.label }}</label>
+                {{ form.player }}
+                {% if form.player.errors %}
+                    <p class="text-error text-sm mt-1">{{ form.player.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="form-group">
+                    <label class="form-label" for="{{ form.amount.id_for_label }}">{{ form.amount.label }}</label>
+                    <div class="relative">
+                        {{ form.amount }}
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-bold text-xs">{{ academy.currency_symbol }}</span>
+                    </div>
+                    {% if form.amount.errors %}
+                        <p class="text-error text-sm mt-1">{{ form.amount.errors.0 }}</p>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="{{ form.date.id_for_label }}">{{ form.date.label }}</label>
+                    {{ form.date }}
+                    {% if form.date.errors %}
+                        <p class="text-error text-sm mt-1">{{ form.date.errors.0 }}</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="{{ form.payment_method.id_for_label }}">{{ form.payment_method.label }}</label>
+                {{ form.payment_method }}
+                {% if form.payment_method.errors %}
+                    <p class="text-error text-sm mt-1">{{ form.payment_method.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+                {{ form.description }}
+                {% if form.description.errors %}
+                    <p class="text-error text-sm mt-1">{{ form.description.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div class="flex justify-end gap-4 pt-4">
+                <a href="{% url 'finance:overview' %}" class="px-8 py-3 rounded-full border border-outline-variant/30 text-on-surface font-headline font-bold hover:bg-surface-container-high transition-colors">إلغاء</a>
+                <button type="submit" class="btn-primary px-10">حفظ التغييرات</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

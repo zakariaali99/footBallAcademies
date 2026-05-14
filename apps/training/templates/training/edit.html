@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}تعديل حصة تدريبية{% endblock %}
+{% block page_title %}تعديل الحصة التدريبية{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <div class="card-section">
+        <h3 class="text-xl font-headline font-bold mb-8">تعديل: {{ training.title }}</h3>
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+            <div class="bg-error/10 text-error p-4 rounded-xl mb-6">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label class="form-label" for="{{ form.group.id_for_label }}">{{ form.group.label }}</label>
+                {{ form.group }}
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+                {{ form.title }}
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="form-group">
+                    <label class="form-label" for="{{ form.date.id_for_label }}">{{ form.date.label }}</label>
+                    {{ form.date }}
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="{{ form.start_time.id_for_label }}">{{ form.start_time.label }}</label>
+                    {{ form.start_time }}
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="{{ form.end_time.id_for_label }}">{{ form.end_time.label }}</label>
+                    {{ form.end_time }}
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="form-group">
+                    <label class="form-label" for="{{ form.coach.id_for_label }}">{{ form.coach.label }}</label>
+                    {{ form.coach }}
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="{{ form.field_name.id_for_label }}">{{ form.field_name.label }}</label>
+                    {{ form.field_name }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="{{ form.notes.id_for_label }}">{{ form.notes.label }}</label>
+                {{ form.notes }}
+            </div>
+
+            <div class="flex justify-end gap-4 pt-4">
+                <a href="{% url 'training:schedule' %}" class="px-8 py-3 rounded-full border border-outline-variant/30 text-on-surface font-headline font-bold hover:bg-surface-container-high transition-colors">إلغاء</a>
+                <button type="submit" class="btn-primary px-10">حفظ التغييرات</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}تعديل سجل حضور{% endblock %}
+{% block page_title %}تعديل سجل الحضور{% endblock %}
+
+{% block content %}
+
+<div class="max-w-2xl mx-auto">
+    <div class="card-section">
+        <h3 class="text-xl font-headline font-bold mb-8">تعديل سجل حضور {{ record.player.full_name }}</h3>
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label class="form-label">اللاعب</label>
+                <input type="text" class="form-input" value="{{ record.player.full_name }}" readonly>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">التاريخ</label>
+                <input type="text" class="form-input" value="{{ record.date|date:'Y-m-d' }}" readonly>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">المجموعة</label>
+                <input type="text" class="form-input" value="{{ record.group.name }}" readonly>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="status">الحالة</label>
+                <select name="status" id="status" class="form-input">
+                    {% for value, label in record.STATUS_CHOICES %}
+                    <option value="{{ value }}" {% if record.status == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="notes">ملاحظات</label>
+                <textarea name="notes" id="notes" class="form-input" rows="3">{{ record.notes }}</textarea>
+            </div>
+
+            <div class="flex justify-end gap-4 pt-4">
+                <a href="{% url 'attendance:history' %}" class="px-8 py-3 rounded-full border border-outline-variant/30 text-on-surface font-headline font-bold hover:bg-surface-container-high transition-colors">إلغاء</a>
+                <button type="submit" class="btn-primary px-10">حفظ التغييرات</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

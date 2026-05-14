@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}إضافة مستخدم{% endblock %}
+{% block page_title %}إضافة مستخدم جديد{% endblock %}
+
+{% block content %}
+
+<div class="max-w-2xl mx-auto">
+    <div class="card-section">
+        <h3 class="text-xl font-headline font-bold mb-8">بيانات المستخدم الجديد</h3>
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+
+            {% if messages %}
+            <div class="space-y-2">
+                {% for message in messages %}
+                <div class="px-4 py-3 rounded-xl text-sm font-medium {% if message.tags == 'error' %}bg-error/10 text-error{% else %}bg-success/10 text-success{% endif %}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="form-group">
+                    <label class="form-label" for="username">اسم المستخدم *</label>
+                    <input type="text" name="username" id="username" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="password">كلمة المرور *</label>
+                    <input type="password" name="password" id="password" class="form-input" required>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="form-group">
+                    <label class="form-label" for="first_name">الاسم الأول *</label>
+                    <input type="text" name="first_name" id="first_name" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="last_name">اسم العائلة *</label>
+                    <input type="text" name="last_name" id="last_name" class="form-input" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="role">الدور *</label>
+                <select name="role" id="role" class="form-input" required>
+                    <option value="">اختر الدور</option>
+                    <option value="admin">مدير</option>
+                    <option value="coach">مدرب</option>
+                    <option value="accountant">محاسب</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="phone">رقم الهاتف</label>
+                <input type="text" name="phone" id="phone" class="form-input" dir="ltr">
+            </div>
+
+            <div class="flex justify-end gap-4 pt-4">
+                <a href="{% url 'users:list' %}" class="px-8 py-3 rounded-full border border-outline-variant/30 text-on-surface font-headline font-bold hover:bg-surface-container-high transition-colors">إلغاء</a>
+                <button type="submit" class="btn-primary px-10">حفظ</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

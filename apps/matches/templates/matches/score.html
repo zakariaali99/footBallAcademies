@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}تحديث النتيجة{% endblock %}
+{% block page_title %}تحديث نتيجة المباراة{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto">
+    <div class="card-section">
+        <h3 class="text-xl font-headline font-bold mb-2">تحديث النتيجة</h3>
+        <p class="text-sm text-on-surface-variant mb-8">{{ match.group.name }} ضد {{ match.opponent }} ({{ match.date|date:"Y/m/d" }})</p>
+
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+
+            <div class="grid grid-cols-2 gap-6">
+                <div class="form-group">
+                    <label class="form-label" for="our_score">أهدافنا</label>
+                    <input type="number" name="our_score" id="our_score" value="{{ match.our_score }}" min="0" class="form-input text-center text-2xl font-black">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="opponent_score">أهداف المنافس</label>
+                    <input type="number" name="opponent_score" id="opponent_score" value="{{ match.opponent_score }}" min="0" class="form-input text-center text-2xl font-black">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="status">حالة المباراة</label>
+                <select name="status" id="status" class="form-input">
+                    <option value="upcoming" {% if match.status == 'upcoming' %}selected{% endif %}>قادمة</option>
+                    <option value="finished" {% if match.status == 'finished' %}selected{% endif %}>منتهية</option>
+                    <option value="cancelled" {% if match.status == 'cancelled' %}selected{% endif %}>ملغاة</option>
+                </select>
+            </div>
+
+            <div class="flex justify-end gap-4 pt-4">
+                <a href="{% url 'matches:detail' match.pk %}" class="px-8 py-3 rounded-full border border-outline-variant/30 text-on-surface font-headline font-bold hover:bg-surface-container-high transition-colors">إلغاء</a>
+                <button type="submit" class="btn-primary px-10">حفظ النتيجة</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

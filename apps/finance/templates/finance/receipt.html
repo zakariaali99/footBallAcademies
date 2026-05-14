@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %}إيصال دفع{% endblock %}
+{% block page_title %}إيصال استلام نقدية{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto">
+    <div class="card-section" id="receipt-content">
+        <div class="text-center border-b border-outline-variant/10 pb-6 mb-6">
+            <h2 class="text-2xl font-headline font-bold">{{ academy.name }}</h2>
+            <p class="text-on-surface-variant">إيصال استلام نقدية</p>
+        </div>
+
+        <div class="space-y-4 mb-8">
+            <div class="flex justify-between items-center">
+                <span class="text-on-surface-variant">رقم الإيصال</span>
+                <span class="font-bold text-left" dir="ltr">#{{ payment.id }}</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <span class="text-on-surface-variant">اسم اللاعب</span>
+                <span class="font-bold">{{ payment.player.full_name }}</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <span class="text-on-surface-variant">تاريخ الدفع</span>
+                <span class="font-bold">{{ payment.date|date:"Y/m/d" }}</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <span class="text-on-surface-variant">طريقة الدفع</span>
+                <span class="font-bold">{{ payment.get_payment_method_display }}</span>
+            </div>
+            {% if payment.description %}
+            <div class="flex justify-between items-start">
+                <span class="text-on-surface-variant">الوصف</span>
+                <span class="font-bold text-left max-w-[60%]">{{ payment.description }}</span>
+            </div>
+            {% endif %}
+            <div class="border-t border-outline-variant/10 pt-4 mt-4">
+                <div class="flex justify-between items-center">
+                    <span class="text-lg font-headline font-bold">المبلغ</span>
+                    <span class="text-2xl font-black text-success">{{ payment.amount|intcomma }} <span class="text-sm font-medium">{{ academy.currency_symbol }}</span></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-outline-variant/10 pt-6 text-center text-sm text-on-surface-variant space-y-2">
+            <p>المستلم: {{ payment.received_by.get_full_name|default:payment.received_by.username }}</p>
+            <p>تم الإنشاء: {{ payment.created_at|date:"Y/m/d H:i" }}</p>
+        </div>
+    </div>
+
+    <div class="flex justify-center gap-4 mt-8">
+        <button onclick="window.print()" class="btn-primary">
+            <span class="material-symbols-outlined">print</span>
+            <span>طباعة</span>
+        </button>
+        <a href="{% url 'finance:payment_list' %}" class="px-8 py-3 rounded-full border border-outline-variant/30 text-on-surface font-headline font-bold hover:bg-surface-container-high transition-colors">رجوع</a>
+    </div>
+</div>
+{% endblock %}

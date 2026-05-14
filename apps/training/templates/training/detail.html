@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ training.title }}{% endblock %}
+{% block page_title %}تفاصيل الحصة التدريبية{% endblock %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto">
+    <div class="card-section">
+        <div class="flex items-start gap-6 mb-8">
+            <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-primary text-3xl">sports_kabaddi</span>
+            </div>
+            <div class="flex-1">
+                <h3 class="text-2xl font-headline font-black text-on-surface mb-1">{{ training.title }}</h3>
+                <p class="text-sm text-on-surface-variant">{{ training.group.name }}</p>
+            </div>
+            <div class="flex gap-2">
+                <a href="{% url 'training:edit' training.pk %}" class="px-4 py-2 rounded-full border border-outline-variant/30 text-on-surface font-headline font-bold text-sm hover:bg-surface-container-high transition-colors flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]">edit</span> تعديل
+                </a>
+                <a href="{% url 'training:delete' training.pk %}" class="px-4 py-2 rounded-full border border-outline-variant/30 text-error font-headline font-bold text-sm hover:bg-error/5 transition-colors flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]">delete</span> حذف
+                </a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-surface-container-low rounded-xl p-5">
+                <p class="text-xs text-on-surface-variant mb-1">التاريخ</p>
+                <p class="font-bold text-lg" dir="ltr">{{ training.date|date:"l Y/m/d" }}</p>
+            </div>
+            <div class="bg-surface-container-low rounded-xl p-5">
+                <p class="text-xs text-on-surface-variant mb-1">الوقت</p>
+                <p class="font-bold text-lg" dir="ltr">{{ training.start_time|time:"H:i" }} - {{ training.end_time|time:"H:i" }}</p>
+            </div>
+            <div class="bg-surface-container-low rounded-xl p-5">
+                <p class="text-xs text-on-surface-variant mb-1">المدرب</p>
+                <p class="font-bold text-lg">{% firstof training.coach.get_full_name training.coach.username "غير محدد" %}</p>
+            </div>
+            <div class="bg-surface-container-low rounded-xl p-5">
+                <p class="text-xs text-on-surface-variant mb-1">الملعب</p>
+                <p class="font-bold text-lg">{{ training.field_name|default:"غير محدد" }}</p>
+            </div>
+        </div>
+
+        {% if training.notes %}
+        <div class="mt-6 bg-surface-container-low rounded-xl p-5">
+            <p class="text-xs text-on-surface-variant mb-2">ملاحظات التدريب</p>
+            <p class="text-on-surface leading-relaxed">{{ training.notes|linebreaksbr }}</p>
+        </div>
+        {% endif %}
+
+        <div class="mt-6 text-xs text-on-surface-variant">
+            <p>تمت الإضافة في {{ training.created_at|date:"Y/m/d H:i" }}</p>
+        </div>
+
+        <div class="flex justify-end gap-4 pt-6 mt-6 border-t border-outline-variant/10">
+            <a href="{% url 'training:schedule' %}" class="px-8 py-3 rounded-full border border-outline-variant/30 text-on-surface font-headline font-bold hover:bg-surface-container-high transition-colors">العودة إلى الجدول</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

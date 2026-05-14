@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %}كل المصروفات{% endblock %}
+{% block page_title %}سجل المصروفات{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-8">
+    <div>
+        <p class="text-on-surface-variant">إجمالي المصروفات المسجلة</p>
+    </div>
+    <div class="flex gap-4">
+        <a href="{% url 'finance:expense_export_csv' %}" class="px-4 py-2 rounded-full border border-outline-variant/30 text-on-surface font-headline font-bold hover:bg-surface-container-high transition-colors text-sm flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">download</span> تصدير CSV
+        </a>
+        <a href="{% url 'finance:add_expense' %}" class="px-6 py-3 rounded-full border border-error text-error font-headline font-bold hover:bg-error/5 transition-colors flex items-center gap-2">
+            <span class="material-symbols-outlined">remove_circle_outline</span>
+            <span>تسجيل مصروف</span>
+        </a>
+    </div>
+</div>
+
+<div class="card-section">
+    <div class="overflow-x-auto">
+        <table class="w-full text-right border-collapse">
+            <thead>
+                <tr class="text-on-surface-variant text-sm border-b border-outline-variant/10">
+                    <th class="pb-4 font-bold">الوصف</th>
+                    <th class="pb-4 font-bold">المبلغ</th>
+                    <th class="pb-4 font-bold">التصنيف</th>
+                    <th class="pb-4 font-bold">التاريخ</th>
+                    <th class="pb-4 font-bold text-left">الإجراءات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for e in page_obj %}
+                <tr class="border-b border-outline-variant/5 last:border-0 hover:bg-surface-container-low transition-colors group">
+                    <td class="py-4 font-bold">{{ e.title }}</td>
+                    <td class="py-4 font-black text-error">{{ e.amount|intcomma }}</td>
+                    <td class="py-4">
+                        <span class="badge badge-warning">{{ e.get_category_display }}</span>
+                    </td>
+                    <td class="py-4 text-sm text-on-surface-variant">{{ e.date|date:"Y/m/d" }}</td>
+                    <td class="py-4 text-left">
+                        <div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <a href="{% url 'finance:expense_edit' e.pk %}" class="p-2 rounded-full hover:bg-primary-fixed/20 text-on-surface-variant" title="تعديل">
+                                <span class="material-symbols-outlined">edit</span>
+                            </a>
+                            <a href="{% url 'finance:expense_delete' e.pk %}" class="p-2 rounded-full hover:bg-error/20 text-error" title="حذف">
+                                <span class="material-symbols-outlined">delete</span>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="py-12 text-center text-on-surface-variant">
+                        <span class="material-symbols-outlined text-4xl mb-2">receipt_long</span>
+                        <p>لا توجد مصروفات مسجلة</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% if page_obj.paginator.num_pages > 1 %}
+<div class="flex justify-center mt-8 gap-2">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}" class="px-4 py-2 rounded-full border border-outline-variant/30 text-on-surface font-bold hover:bg-surface-container-high transition-colors">السابق</a>
+    {% endif %}
+    
+    <span class="px-4 py-2 text-on-surface-variant">
+        صفحة {{ page_obj.number }} من {{ page_obj.paginator.num_pages }}
+    </span>
+    
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" class="px-4 py-2 rounded-full border border-outline-variant/30 text-on-surface font-bold hover:bg-surface-container-high transition-colors">التالي</a>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

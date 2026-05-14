@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}تقرير حضور {{ player.full_name }}{% endblock %}
+{% block page_title %}تقرير حضور {{ player.full_name }}{% endblock %}
+
+{% block content %}
+
+<div class="space-y-8">
+    <!-- Player Info + Stats -->
+    <div class="card-section">
+        <div class="flex items-center justify-between mb-8">
+            <h3 class="text-xl font-headline font-bold">معلومات اللاعب</h3>
+            <a href="{% url 'attendance:history' %}" class="text-sm font-bold text-primary flex items-center gap-1">
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span> العودة للسجل
+            </a>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div>
+                <p class="text-on-surface-variant text-sm mb-1">الاسم</p>
+                <p class="font-bold text-lg">{{ player.full_name }}</p>
+            </div>
+            <div>
+                <p class="text-on-surface-variant text-sm mb-1">المجموعة</p>
+                <p class="font-bold">{{ player.group.name|default:"-" }}</p>
+            </div>
+            <div>
+                <p class="text-on-surface-variant text-sm mb-1">تاريخ الانضمام</p>
+                <p class="font-bold">{{ player.join_date|date:"Y/m/d" }}</p>
+            </div>
+            <div>
+                <p class="text-on-surface-variant text-sm mb-1">الحالة</p>
+                <span class="badge {% if player.status == 'active' %}badge-success{% elif player.status == 'suspended' %}badge-error{% else %}badge-warning{% endif %}">
+                    {{ player.get_status_display }}
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+        <div class="card-section text-center">
+            <p class="text-3xl font-headline font-bold text-primary">{{ stats.total }}</p>
+            <p class="text-on-surface-variant text-sm mt-1">إجمالي الجلسات</p>
+        </div>
+        <div class="card-section text-center">
+            <p class="text-3xl font-headline font-bold text-success">{{ stats.present_percent }}%</p>
+            <p class="text-on-surface-variant text-sm mt-1">نسبة الحضور</p>
+        </div>
+        <div class="card-section text-center">
+            <p class="text-3xl font-headline font-bold text-success">{{ stats.present_count }}</p>
+            <p class="text-on-surface-variant text-sm mt-1">حاضر</p>
+        </div>
+        <div class="card-section text-center">
+            <p class="text-3xl font-headline font-bold text-warning">{{ stats.late_count }}</p>
+            <p class="text-on-surface-variant text-sm mt-1">متأخر</p>
+        </div>
+        <div class="card-section text-center">
+            <p class="text-3xl font-headline font-bold text-info">{{ stats.excused_count }}</p>
+            <p class="text-on-surface-variant text-sm mt-1">غياب بعذر</p>
+        </div>
+        <div class="card-section text-center">
+            <p class="text-3xl font-headline font-bold text-error">{{ stats.absent_count }}</p>
+            <p class="text-on-surface-variant text-sm mt-1">غائب</p>
+        </div>
+    </div>
+
+    <!-- Attendance List -->
+    <div class="card-section">
+        <h3 class="text-xl font-headline font-bold mb-8">سجل الحضور</h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-right">
+                <thead>
+                    <tr class="text-on-surface-variant text-sm border-b border-outline-variant/10">
+                        <th class="pb-4 font-bold">التاريخ</th>
+                        <th class="pb-4 font-bold">المجموعة</th>
+                        <th class="pb-4 font-bold text-center">الحالة</th>
+                        <th class="pb-4 font-bold">ملاحظات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in attendance_list %}
+                    <tr class="border-b border-outline-variant/5 last:border-0 hover:bg-surface-container-low transition-colors">
+                        <td class="py-4 font-medium">{{ record.date|date:"Y-m-d" }}</td>
+                        <td class="py-4 text-on-surface-variant text-sm">{{ record.group.name }}</td>
+                        <td class="py-4 text-center">
+                            <span class="badge {% if record.status == 'present' %}badge-success{% elif record.status == 'absent' %}badge-error{% elif record.status == 'late' %}badge-warning{% elif record.status == 'excused' %}badge-info{% endif %}">
+                                {{ record.get_status_display }}
+                            </span>
+                        </td>
+                        <td class="py-4 text-on-surface-variant text-sm">{{ record.notes|default:"-" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="py-12 text-center text-on-surface-variant">لا توجد سجلات حضور لهذا اللاعب</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}حذف لاعب{% endblock %}
+{% block page_title %}تأكيد حذف اللاعب{% endblock %}
+
+{% block content %}
+
+<div class="max-w-lg mx-auto">
+    <div class="card-section">
+        <div class="text-center mb-8">
+            <div class="w-20 h-20 rounded-full bg-error/10 flex items-center justify-center mx-auto mb-4">
+                <span class="material-symbols-outlined text-error text-4xl">warning</span>
+            </div>
+            <h3 class="text-2xl font-headline font-bold text-error mb-2">تأكيد الحذف</h3>
+            <p class="text-on-surface-variant">هل أنت متأكد من حذف اللاعب <strong>{{ player.full_name }}</strong>؟</p>
+            <p class="text-sm text-on-surface-variant mt-2">لا يمكن التراجع عن هذا الإجراء.</p>
+        </div>
+
+        <div class="bg-surface-container-low rounded-xl p-6 mb-6">
+            <div class="grid grid-cols-2 gap-4 text-sm">
+                <div>
+                    <p class="text-on-surface-variant mb-1">المجموعة</p>
+                    <p class="font-bold">{{ player.group.name|default:"-" }}</p>
+                </div>
+                <div>
+                    <p class="text-on-surface-variant mb-1">الحالة</p>
+                    <p class="font-bold">{{ player.get_status_display }}</p>
+                </div>
+                <div>
+                    <p class="text-on-surface-variant mb-1">رقم الهاتف</p>
+                    <p class="font-bold" dir="ltr">{{ player.phone|default:"-" }}</p>
+                </div>
+                <div>
+                    <p class="text-on-surface-variant mb-1">تاريخ التسجيل</p>
+                    <p class="font-bold">{{ player.join_date|date:"Y/m/d" }}</p>
+                </div>
+            </div>
+        </div>
+
+        <form method="post" class="flex justify-end gap-4">
+            {% csrf_token %}
+            <a href="{% url 'players:list' %}" class="px-8 py-3 rounded-full border border-outline-variant/30 text-on-surface font-headline font-bold hover:bg-surface-container-high transition-colors">إلغاء</a>
+            <button type="submit" class="px-8 py-3 rounded-full bg-error text-white font-headline font-bold hover:bg-error/90 transition-colors">
+                نعم، احذف اللاعب
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
